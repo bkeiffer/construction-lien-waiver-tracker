@@ -1,0 +1,15 @@
+project,state,subcontractor,draw_period,payment_date,payment_amount,payment_status,conditional_waiver,conditional_waiver_amount,unconditional_waiver,unconditional_waiver_amount,prior_period,contact_email
+Saguaro Clinic TI,AZ,Desert Peak Electric LLC,2026-12,2026-12-18,12000.00,scheduled,missing,,missing,,no,ap@desertpeak.example
+Bayfront Offices,CA,Bayline Plumbing Inc,2026-12,2026-12-18,8500.00,scheduled,signed,8500.00,missing,,no,billing@bayline.example
+Gulf Medical Pavilion,FL,Gulf Coast Drywall,2026-12,2026-12-18,10000.00,scheduled,signed,8000.00,missing,,no,office@gulfcoast.example
+Lone Star Tower,TX,Lone Star Steel LLC,2026-11,2026-11-20,15000.00,cleared,signed,15000.00,missing,,yes,ar@lonestarsteel.example
+Peachtree Annex,GA,Peachtree Glass,2026-11,2026-11-19,6400.00,cleared,signed,6400.00,signed,6400.00,yes,hello@peachtreeglass.example
+Silver State Labs,NV,Silver State HVAC,2026-12,2026-12-17,9200.00,scheduled,signed,8700.00,missing,,no,service@silverstate.example
+Wasatch Yard,UT,Wasatch Concrete Co,2026-12,2026-12-16,11000.00,scheduled,missing,,missing,,no,office@wasatchconcrete.example
+High Plains Depot,WY,High Plains Roofing,2026-11,2026-11-18,7300.00,cleared,signed,7300.00,signed,7300.00,yes,bids@highplains.example
+Harbor Lofts,MA,Harbor Millwork,2026-12,2026-12-15,4800.00,scheduled,signed,4800.00,missing,,no,shop@harbormillwork.example
+Lakeshore School,MI,Great Lakes Electric,2026-11,2026-11-21,5600.00,paid,signed,5600.00,missing,,yes,ap@greatlakeselectric.example
+Delta Clinic,MS,Delta Mechanical LLC,2026-12,2026-12-14,3900.00,scheduled,received,3900.00,missing,,no,office@deltamech.example
+Ozark Residences,MO,Ozark Painting,2026-12,2026-12-12,2100.00,retainage,missing,,missing,,no,studio@ozarkpainting.example
+Saguaro Clinic TI,AZ,desert peak electric,2026-12,2026-12-18,2500.00,scheduled,signed,2500.00,missing,,no,ap@desertpeak.example
+Bayfront Offices,CA,Bayline Plumbing Incorporated,2026-11,2026-11-22,4100.00,cleared,signed,4100.00,signed,4100.00,yes,billing@bayline.example

@@ -1,0 +1,4 @@
+project,state,vendor,draw_period,payment_date,amount,status,prior_period,contact_email
+Saguaro Clinic TI,AZ,Desert Peak Electric LLC,2026-12,2026-12-18,12000.00,scheduled,no,ap@desertpeak.example
+Bayfront Offices,CA,Bayline Plumbing Inc,2026-12,2026-12-18,8500.00,scheduled,no,billing@bayline.example
+Gulf Medical Pavilion,FL,Gulf Coast Drywall LLC,2026-12,2026-12-18,10000.00,scheduled,no,office@gulfcoast.example

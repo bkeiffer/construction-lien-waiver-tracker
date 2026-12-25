@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12-State Construction Lien Waiver &amp; Draw Auditor | Mapline Ops</title>
+  <meta name="description" content="Free in-browser lien waiver draft generator and draw-vs-waiver auditor for general contractors. Draft 12-state statutory waiver forms, flag missing conditional waivers, dollar mismatches, and prior-month payments missing unconditional waivers, and estimate preliminary notice dates. Draw and subcontractor data stays in your browser.">
+  <link rel="canonical" href="https://maplineops-lien-waivers.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maplineops-lien-waivers.pages.dev/">
+  <meta property="og:title" content="12-State Construction Lien Waiver &amp; Draw Auditor — Mapline Ops">
+  <meta property="og:description" content="Draft statutory lien waiver workpapers and audit a draw CSV against signed waivers, 100% in your browser. Informational drafts only, not legal advice.">
+  <meta name="theme-color" content="#1B2420">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%231B2420'/%3E%3Cpath d='M0 19h24v5H0z' fill='%23F2B705'/%3E%3Cpath d='M6 5h12v3H6zM7 10h10v9H7z' fill='%23F2F0EA'/%3E%3Cpath d='M9 13h6M9 16h4' stroke='%231B2420' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F0EA; --paper-2:#E7E4DB; --surface:#FCFBF7; --ink:#17201C; --ink-2:#3D4842; --ink-3:#56615B;
+  --rule:#D6D2C6; --rule-strong:#B9B4A5; --control:#7C7768;
+  --graphite:#1B2420; --graphite-2:#26312B;
+  --hivis:#F2B705; --hivis-ink:#5A4300;
+  --green:#1D6B45; --green-tint:#E1F0E7; --green-border:#9CCDB2;
+  --amber:#7A5200; --amber-tint:#FBF1D3; --amber-border:#E6CB7A;
+  --orange:#9A3412; --orange-tint:#FBE5D8; --orange-border:#EDB595;
+  --red:#A3201A; --red-tint:#F9E1DE; --red-border:#E7A7A1;
+  --gap:#5B3A8E; --gap-tint:#EEE7F7; --gap-border:#C9B6E4;
+  --focus:#9A3412;
+  --shadow:0 1px 0 rgba(23,32,28,.05), 0 10px 28px -18px rgba(23,32,28,.35);
+  --radius:10px;
+  --font-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font-ui)}
+a{color:#1D4E3A}
+a:hover{color:#123526}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-48px;background:var(--hivis);color:#1B2420;padding:8px 12px;z-index:20;font-weight:700;border-radius:6px}
+.skip:focus{top:8px}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.site-header{background:var(--graphite);color:#F2F0EA;border-bottom:6px solid var(--hivis)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;color:#F2F0EA;text-decoration:none}
+.brand-mark{width:36px;height:36px;flex:none}
+.brand-name{display:block;font:600 12px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#E6C65A}
+.brand-tool{display:block;font:700 22px/1 var(--font-display);letter-spacing:.02em}
+.header-nav{display:flex;gap:6px;flex-wrap:wrap}
+.header-nav a{color:#F2F0EA;text-decoration:none;padding:8px 10px;border-radius:6px;font-weight:600;font-size:14px}
+.header-nav a:hover{background:var(--graphite-2);color:#fff}
+.suite{background:#24302A;color:#F2F0EA;border-bottom:1px solid #3A4740}
+.suite .wrap{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;padding:8px 0;font-size:14px}
+.suite strong{font-family:var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--hivis);font-size:16px}
+.suite a{color:#F7F1D8;font-weight:600}
+.hero{padding:28px 0 8px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:22px;align-items:stretch}
+.eyebrow{font:600 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hivis-ink);display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.eyebrow::before{content:"";width:18px;height:3px;background:var(--hivis)}
+h1{font:700 52px/.92 var(--font-display);letter-spacing:.01em;margin:0 0 12px}
+h1 em{font-style:normal;color:#8A5A00}
+.lede{font-size:18px;color:var(--ink-2);max-width:62ch;margin:0 0 14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.badges li{border:1px solid var(--rule-strong);background:var(--surface);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600}
+.placard{background:var(--surface);border:1px solid var(--rule);border-top:8px solid var(--graphite);border-radius:var(--radius);padding:16px 16px 12px;box-shadow:var(--shadow)}
+.placard h2{font:700 22px/1 var(--font-display);margin:0 0 8px}
+.placard ol{margin:0;padding-left:18px;color:var(--ink-2)}
+.placard li{margin:0 0 6px}
+.notice{margin:16px 0 0;background:#FFF8E4;border:1px solid #E0C36A;border-left:6px solid var(--hivis);border-radius:8px;padding:12px 14px;color:#3E3414}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.tab{appearance:none;border:1.5px solid var(--graphite);background:var(--surface);color:var(--graphite);font:700 16px/1 var(--font-display);letter-spacing:.03em;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--graphite);color:#F7F5EF}
+.panel{margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+h2{font:700 32px/1 var(--font-display);margin:0 0 6px}
+h3{font:700 22px/1.1 var(--font-display);margin:16px 0 8px}
+.section-sub{margin:0 0 14px;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+input,select,textarea{width:100%;font:15px/1.3 var(--font-ui);color:var(--ink);background:#fff;border:1.5px solid var(--control);border-radius:7px;padding:8px 10px;min-height:42px}
+textarea{min-height:90px;font-family:var(--font-mono);font-size:13px}
+.hint{font-size:13px;color:var(--ink-3);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 14.5px/1.2 var(--font-ui);padding:10px 14px;border-radius:7px;border:1.5px solid var(--graphite);background:var(--surface);color:var(--graphite);cursor:pointer;text-decoration:none;min-height:42px}
+.btn:hover{background:var(--paper-2);color:var(--graphite)}
+.btn-primary{background:var(--graphite);color:#F7F5EF;border-color:var(--graphite)}
+.btn-primary:hover{background:#2C3832;color:#fff}
+.btn-hivis{background:var(--hivis);border-color:#1B2420;color:#1B2420}
+.btn-hivis:hover{background:#FFC928;color:#1B2420}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.form-note{margin:12px 0;padding:10px 12px;border-radius:8px;background:var(--amber-tint);border:1px solid var(--amber-border);color:#4A3400}
+.preview{margin-top:14px;background:#fff;border:1px solid var(--rule-strong);border-radius:8px;padding:18px 18px 12px}
+.preview h3{font-family:var(--font-display);text-align:center;font-size:26px}
+.preview .cite{text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-2)}
+.preview .notice-block{border:2px solid #1B2420;padding:8px 10px;font-weight:700;margin:10px 0;font-size:14px}
+.preview .banner{background:var(--amber-tint);border:1px solid var(--amber-border);padding:8px 10px;margin:8px 0}
+.preview p{margin:8px 0}
+.preview .fld{font-family:var(--font-mono);font-size:13.5px;margin:4px 0}
+.preview .sig{margin-top:12px;font-family:var(--font-mono);font-size:13.5px}
+.preview .doc-foot{margin-top:14px;border-top:1px dashed var(--rule-strong);padding-top:8px;font-size:12px;color:var(--ink-2)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.kpi{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px}
+.kpi b{display:block;font:700 28px/1 var(--font-display)}
+.kpi span{font-size:13px;color:var(--ink-2)}
+.table-wrap{overflow:auto;border:1px solid var(--rule);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--graphite);color:#F2F0EA;font-weight:600;position:sticky;top:0}
+td:nth-child(2),td:nth-child(4){white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12.5px;font-weight:700;border:1px solid transparent}
+.tag-ok{background:var(--green-tint);color:var(--green);border-color:var(--green-border)}
+.tag-miss{background:var(--red-tint);color:var(--red);border-color:var(--red-border)}
+.tag-diff{background:var(--orange-tint);color:var(--orange);border-color:var(--orange-border)}
+.tag-prior{background:var(--gap-tint);color:var(--gap);border-color:var(--gap-border)}
+.tag-review{background:var(--amber-tint);color:var(--amber);border-color:var(--amber-border)}
+.drop{border:1.5px dashed var(--control);border-radius:8px;padding:12px;background:var(--paper)}
+.status{min-height:1.4em;font-weight:600;margin:8px 0 0}
+.pro{background:var(--graphite);color:#F2F0EA;border-radius:12px;padding:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;position:relative;overflow:hidden}
+.pro::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(135deg,var(--hivis) 0 14px,var(--graphite) 14px 28px)}
+.pro h2{color:#fff}
+.pro .eyebrow{color:var(--hivis)}
+.pro .eyebrow::before{background:var(--hivis)}
+.pro p{color:#DDE1DC}
+.price{font:700 42px/1 var(--font-display);color:#fff;margin:8px 0}
+.price small{display:block;font:500 14px/1.3 var(--font-ui);color:#DDE1DC;margin-top:4px}
+.pro-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pro-list li{display:flex;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(242,183,5,.35);border-radius:8px;padding:10px 12px;color:#F2F0EA;font-size:14.5px}
+.pro-list li::before{content:"✓";color:var(--hivis);font-weight:700;flex:none}
+.pro-list strong{display:block;color:#fff}
+.site-footer{background:var(--graphite);color:#D7DCD8;padding:28px 0;margin-top:28px;font-size:14px}
+.site-footer strong{color:#F4F1E8}
+.site-footer a{color:#F0D36A}
+.related{display:flex;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;font-weight:650}
+@media (max-width:900px){
+  .hero-grid,.grid,.grid-2,.pro,.kpis{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:42px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .no-print,.site-header,.suite,.tabs,.site-footer,.skip{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:none;padding:0}
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the tool</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" id="top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#26312B"/><path d="M0 19h24v5H0z" fill="#F2B705"/><path d="M6 5h12v3H6zM7 10h10v9H7z" fill="#F2F0EA"/><path d="M9 13h6M9 16h4" stroke="#1B2420" stroke-width="1.4"/></svg>
+        <span><span class="brand-name">Mapline Ops · Jobsite Compliance Board</span><span class="brand-tool">Lien Waiver &amp; Draw Auditor</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#waiver">Waiver draft</a>
+        <a href="#audit">Draw audit</a>
+        <a href="#notice">Notice dates</a>
+        <a href="#ledger">Draw ledger</a>
+        <a href="#pro">Pro Pack</a>
+      </nav>
+    </div>
+    <div class="suite no-print">
+    <div class="wrap">
+      <strong>Construction Compliance Suite</strong>
+      <a href="https://maplineops-progress-billing.pages.dev/">AIA-Style Progress Billing Calculator</a>
+      <a href="https://maplineops-coi-tracker.pages.dev/">Subcontractor COI Tracker</a>
+      <span>This tool: lien waivers and draw gaps</span>
+    </div>
+  </div>
+
+</header>
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Tool 17 · draw desk</p>
+            <h1 id="hero-h">Match the waiver<br><em>before the draw goes out.</em></h1>
+            <p class="lede">Draft a 12-state statutory lien waiver workpaper, audit a QuickBooks or Excel draw CSV against signed waivers, and estimate preliminary notice dates. Built for general contractors and construction bookkeepers.</p>
+            <ul class="badges">
+              <li>100% browser-local</li>
+              <li>Zero server upload of draw or subcontractor data</li>
+              <li>Informational drafts only</li>
+            </ul>
+          </div>
+          <aside class="placard" aria-label="What this desk checks">
+            <h2>Three checks on one desk</h2>
+            <ol>
+              <li>Waiver draft with the statute citation and a last-checked date.</li>
+              <li>Draw audit for missing conditional waivers, dollar mismatches, and prior cleared payments missing an unconditional waiver.</li>
+              <li>Preliminary notice reference dates you can override.</li>
+            </ol>
+          </aside>
+        </div>
+        <p class="notice"><strong>Informational draft workpapers only — not legal advice.</strong> This tool is not a substitute for a licensed construction attorney. Verify the current state statutory text before execution. It does not notarize, collect e-signatures, or file a lien.</p>
+      </section>
+
+      <div class="tabs no-print" role="tablist" aria-label="Desk tools">
+        <button class="tab" role="tab" id="tab-waiver" aria-controls="waiver" aria-selected="true" type="button">1 · Waiver draft</button>
+        <button class="tab" role="tab" id="tab-audit" aria-controls="audit" aria-selected="false" type="button">2 · Draw vs waiver audit</button>
+        <button class="tab" role="tab" id="tab-notice" aria-controls="notice" aria-selected="false" type="button">3 · Notice dates</button>
+      </div>
+
+      <section class="panel card" id="waiver" role="tabpanel" aria-labelledby="tab-waiver" tabindex="-1">
+        <h2>Statutory lien waiver draft</h2>
+        <p class="section-sub">Pick the project state and waiver type. The preview fills the blanks you enter. Statutory text was checked against the cited statute on December 25, 2026.</p>
+        <div class="grid">
+          <div>
+            <label for="w-state">Project state</label>
+            <select id="w-state"></select>
+          </div>
+          <div>
+            <label for="w-type">Waiver type</label>
+            <select id="w-type">
+              <option value="cp">Conditional progress</option>
+              <option value="up">Unconditional progress</option>
+              <option value="cf">Conditional final</option>
+              <option value="uf">Unconditional final</option>
+            </select>
+          </div>
+          <div>
+            <label for="w-date">Signature date</label>
+            <input id="w-date" type="date">
+          </div>
+          <div><label for="w-claimant">Claimant / company</label><input id="w-claimant" autocomplete="organization"></div>
+          <div><label for="w-customer">Customer / contracting party</label><input id="w-customer"></div>
+          <div><label for="w-owner">Owner</label><input id="w-owner"></div>
+          <div><label for="w-project">Project name</label><input id="w-project"></div>
+          <div><label for="w-jobno">Job number</label><input id="w-jobno"></div>
+          <div><label for="w-location">Property location or description</label><input id="w-location"></div>
+          <div><label for="w-through">Through date</label><input id="w-through" type="date"></div>
+          <div><label for="w-amount">Payment amount</label><input id="w-amount" inputmode="decimal" placeholder="0.00"></div>
+          <div><label for="w-maker">Maker of check / lender</label><input id="w-maker"></div>
+          <div><label for="w-payee">Check payable to</label><input id="w-payee"></div>
+          <div><label for="w-disputed">Disputed claims amount</label><input id="w-disputed" inputmode="decimal"></div>
+          <div><label for="w-title">Signer title</label><input id="w-title"></div>
+          <div><label for="w-county">County</label><input id="w-county"></div>
+          <div><label for="w-city">City</label><input id="w-city"></div>
+          <div><label for="w-invoice">Invoice / application number</label><input id="w-invoice"></div>
+          <div><label for="w-period">Payment period or exception dates</label><input id="w-period"></div>
+          <div><label for="w-describe">Work description / exceptions</label><input id="w-describe"></div>
+          <div><label for="w-address">Claimant address</label><input id="w-address"></div>
+          <div><label for="w-phone">Claimant phone</label><input id="w-phone"></div>
+          <div><label for="w-retainage">Retainage reserved</label><input id="w-retainage" inputmode="decimal"></div>
+          <div><label for="w-unpaid">Unpaid amount reserved</label><input id="w-unpaid" inputmode="decimal"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-draft" type="button">Build draft</button>
+          <button class="btn" id="btn-sample-form" type="button">Fill sample project</button>
+          <button class="btn btn-hivis" id="btn-pdf" type="button">Download draft PDF</button>
+          <button class="btn" id="btn-print" type="button">Print preview</button>
+        </div>
+        <p class="status" id="waiver-status" role="status"></p>
+        <div id="form-note" class="form-note" hidden></div>
+        <article class="preview" id="preview" aria-live="polite" aria-label="Waiver draft preview"></article>
+      </section>
+
+      <section class="panel card" id="audit" role="tabpanel" aria-labelledby="tab-audit" tabindex="-1" hidden>
+        <h2>Draw-vs-waiver CSV audit</h2>
+        <p class="section-sub">Drop one combined draw CSV, or a payments CSV plus a waiver-status CSV. Matching ignores case, punctuation, and common company suffixes. A close but inexact name is flagged for review instead of being treated as a match.</p>
+        <div class="grid-2">
+          <div class="drop">
+            <label for="file-combined">Combined draw and waiver CSV</label>
+            <input id="file-combined" type="file" accept=".csv,text/csv">
+            <p class="hint">Columns: project, state, subcontractor, draw_period, payment_date, payment_amount, payment_status, conditional_waiver, conditional_waiver_amount, unconditional_waiver, unconditional_waiver_amount, prior_period, contact_email.</p>
+          </div>
+          <div class="drop">
+            <label for="file-pay">Payments CSV (optional split)</label>
+            <input id="file-pay" type="file" accept=".csv,text/csv">
+            <label for="file-wav" style="margin-top:8px">Waiver status CSV (optional split)</label>
+            <input id="file-wav" type="file" accept=".csv,text/csv">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-sample-audit" type="button">Load 12-state sample</button>
+          <a class="btn" href="sample/sample-draw-waiver-audit.csv" download>Download sample CSV</a>
+          <button class="btn" id="btn-export-gap" type="button">Export gap report CSV</button>
+          <button class="btn" id="btn-chase" type="button">Copy chase list</button>
+          <button class="btn" id="btn-packet" type="button">Download draw packet ZIP</button>
+        </div>
+        <p class="status" id="audit-status" role="status"></p>
+        <div class="kpis" id="kpis" aria-label="Audit totals"></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Draw versus waiver gap table, scroll horizontally if needed">
+          <table id="gap-table">
+            <caption class="sr-only">Draw versus waiver gap results</caption>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">State</th>
+                <th scope="col">Subcontractor</th>
+                <th scope="col">Period</th>
+                <th scope="col" class="num">Payment</th>
+                <th scope="col">Status</th>
+                <th scope="col">Finding</th>
+                <th scope="col">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="gap-body"></tbody>
+          </table>
+        </div>
+        <h3 id="chase-h">Chase list</h3>
+        <label for="chase-text">Copyable chase list</label>
+        <textarea id="chase-text" readonly></textarea>
+      </section>
+
+      <section class="panel card" id="notice" role="tabpanel" aria-labelledby="tab-notice" tabindex="-1" hidden>
+        <h2>Preliminary notice reference dates</h2>
+        <p class="section-sub">Reference dates only. Notice rules change by claimant tier, project type, and statute. Day counts are editable. Confirm the current statute before relying on a date.</p>
+        <div class="grid">
+          <div>
+            <label for="n-state">State</label>
+            <select id="n-state"></select>
+          </div>
+          <div>
+            <label for="n-first">First furnishing / start date</label>
+            <input id="n-first" type="date">
+          </div>
+          <div>
+            <label for="n-last">Last furnishing date</label>
+            <input id="n-last" type="date">
+          </div>
+          <div>
+            <label for="n-days">Day-count override</label>
+            <input id="n-days" type="number" min="0" step="1" placeholder="Use state reference">
+          </div>
+          <div>
+            <label for="n-res">Texas project type</label>
+            <select id="n-res">
+              <option value="commercial">Non-residential: 15th day of the 3rd month after the unpaid month</option>
+              <option value="residential">Residential: 15th day of the 2nd month after the unpaid month</option>
+            </select>
+          </div>
+          <div>
+            <label for="n-waiver">Waiver date (GA 90-day / MS 60-day follow-up)</label>
+            <input id="n-waiver" type="date">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-notice" type="button">Calculate reference dates</button>
+        </div>
+        <div id="notice-out" class="preview" aria-live="polite"></div>
+      </section>
+
+      <section class="panel card" id="ledger" aria-labelledby="ledger-h">
+        <h2 id="ledger-h">Local draw ledger</h2>
+        <p class="section-sub">Save the current audit in this browser, or download a JSON backup. Clearing site data removes the saved ledger. Nothing is uploaded.</p>
+        <div class="grid-2">
+          <div>
+            <label for="ledger-name">Ledger name</label>
+            <input id="ledger-name" placeholder="December draw — 12-state sample">
+          </div>
+          <div>
+            <label for="ledger-restore">Restore JSON backup</label>
+            <input id="ledger-restore" type="file" accept="application/json,.json">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-save-ledger" type="button">Save current audit locally</button>
+          <button class="btn" id="btn-backup" type="button">Download JSON backup</button>
+        </div>
+        <p class="status" id="ledger-status" role="status"></p>
+        <ul id="ledger-list"></ul>
+      </section>
+
+      <section class="panel" id="pro" aria-labelledby="pro-h">
+        <div class="pro">
+          <div>
+            <p class="eyebrow">Pro Pack · instant download</p>
+            <h2 id="pro-h">Construction Lien Waiver &amp; Draw Pro Pack</h2>
+            <p>The Excel reconciliation workbook, 12-state checklist, preliminary notice tracker, and subcontractor chase templates for the monthly draw file that lives outside the browser.</p>
+            <p class="price">$29<small>one-time · instant .zip download</small></p>
+            <div class="btn-row">
+              <a class="btn btn-hivis" id="pro-cta" href="https://whop.com/checkout/ch_XkRjtjMmUYrb942/" rel="noopener">Get the Pro Pack — $29</a>
+            </div>
+            <p class="hint" style="color:#DDE1DC;margin-top:10px">Checkout and delivery are handled by Whop. The free desk above stays free.</p>
+          </div>
+          <ul class="pro-list">
+            <li><span><strong>Draw-vs-waiver reconciliation workbook</strong>Excel workbook with formulas that flag missing conditional waivers, dollar mismatches, and prior cleared payments missing an unconditional waiver.</span></li>
+            <li><span><strong>12-state checklist and preliminary notice tracker</strong>Statute citations, form-count notes, and a notice-date tracker.</span></li>
+            <li><span><strong>Subcontractor waiver chase templates</strong>Request, reminder, mismatch, and prior unconditional follow-up emails.</span></li>
+            <li><span><strong>Quick-start README</strong>Setup steps and the informational, non-legal-advice disclaimer.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel card" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Questions</h2>
+        <details><summary>Does this produce a signed legal waiver?</summary><p>No. It produces an informational draft workpaper. It is not legal advice and not a substitute for a licensed construction attorney. Verify the current statutory text before anyone signs.</p></details>
+        <details><summary>Are all 12 states' four waiver types statutory?</summary><p>No. Arizona, California, Nevada, and Texas prescribe four forms. Florida, Georgia, and Mississippi prescribe progress/interim and final forms. Michigan prescribes partial and full, conditional and unconditional forms. Massachusetts prescribes a partial waiver and subordination. Missouri prescribes an unconditional final waiver for covered residential property. Utah prescribes conditional progress and final-payment forms. Wyoming prescribes one lien waiver. Where a type is not prescribed, the desk labels the output as a standard informational draft.</p></details>
+        <details><summary>Is draw data uploaded?</summary><p>No. CSV parsing, PDF drafting, and the local ledger run in your browser. Page views use cookieless Cloudflare Web Analytics and Google Fonts.</p></details>
+        <details><summary>How are vendor names matched?</summary><p>Names are compared after lowercasing, removing punctuation, and dropping suffixes such as LLC, Inc, and Corp. If the names are similar but not the same, the row is marked for review.</p></details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="related no-print" aria-label="Construction Compliance Suite">
+        <a href="https://maplineops.pages.dev/">Mapline Ops Hub</a>
+        <a href="https://maplineops-progress-billing.pages.dev/">AIA-Style Progress Billing Calculator</a>
+        <a href="https://maplineops-coi-tracker.pages.dev/">Subcontractor COI Tracker</a>
+        <a href="https://maplineops.pages.dev/privacy.html">Privacy</a>
+        <a href="https://maplineops.pages.dev/terms.html">Terms</a>
+        <a href="https://github.com/bkeiffer/construction-lien-waiver-tracker">Source on GitHub (MIT)</a>
+      </nav>
+      <p><strong>Private by design:</strong> Your draw schedules, waiver drafts, and subcontractor data stay 100% in your browser; page views use cookieless Cloudflare Web Analytics and Google Fonts.</p>
+      <p><strong>Informational draft workpapers only — not legal advice:</strong> This tool generates informational draft workpapers only. It is not legal advice and not a substitute for a licensed construction attorney. Verify the current state statutory text before execution. Mapline Ops does not notarize documents, provide e-signature attestation, or file mechanics liens.</p>
+      <p><strong>Independent:</strong> Mapline Ops is not affiliated with, endorsed by, or sponsored by the American Institute of Architects, Intuit, QuickBooks, or any state agency. AIA, G702, and G703 are registered trademarks of the American Institute of Architects. QuickBooks is a trademark of Intuit Inc. Product names are trademarks of their respective owners.</p>
+      <p>© 2026 Mapline Ops · 12-State Construction Lien Waiver &amp; Draw Auditor</p>
+    </div>
+  </footer>
+  <script>
+
+window.LIEN_FORMS = (function () {
+  const AZ_NOTICE = "Notice: This document waives rights unconditionally and states that you have been paid for giving up those rights. This document is enforceable against you if you sign it, even if you have not been paid. If you have not been paid, use a conditional release form.";
+  const TX_NOTICE = "This document waives rights unconditionally and states that you have been paid for giving up those rights. It is prohibited for a person to require you to sign this document if you have not been paid the payment amount set forth below. If you have not been paid, use a conditional release form.";
+  const CA_COND = "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT.";
+  const CA_UNCOND = "NOTICE TO CLAIMANT: THIS DOCUMENT WAIVES AND RELEASES LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL WAIVER AND RELEASE FORM.";
+  const NV_UNCOND_PROG = "Notice: This document waives rights unconditionally and states that you have been paid for giving up those rights. This document is enforceable against you if you sign it to the extent of the Payment Amount or the amount received. If you have not been paid, use a conditional release form.";
+  const NV_UNCOND_FINAL = "Notice: This document waives rights unconditionally and states that you have been paid for giving up those rights. This document is enforceable against you if you sign it, even if you have not been paid. If you have not been paid, use a conditional release form.";
+  const GA_NOTICE = "NOTICE: WHEN YOU EXECUTE AND SUBMIT THIS DOCUMENT, YOU SHALL BE CONCLUSIVELY DEEMED TO HAVE WAIVED AND RELEASED ANY AND ALL LIENS AND CLAIMS OF LIENS UPON THE FOREGOING DESCRIBED PROPERTY AND ANY RIGHTS REGARDING ANY LABOR OR MATERIAL BOND REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 90 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT PRIOR TO THE EXPIRATION OF SUCH 90 DAY PERIOD. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER O.C.G.A. § 44-14-366.";
+  const MS_NOTICE = "NOTICE: WHEN YOU EXECUTE AND SUBMIT THIS DOCUMENT, YOU SHALL BE CONCLUSIVELY DEEMED TO HAVE BEEN PAID IN FULL THE AMOUNT STATED ABOVE, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED THE PAYMENT, SIXTY (60) DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE EITHER AN AFFIDAVIT OF NONPAYMENT OR A CLAIM OF LIEN BEFORE THE EXPIRATION OF THE SIXTY-DAY PERIOD. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER SECTION 85-7-419, MISSISSIPPI CODE OF 1972.";
+
+  const states = {
+    AZ: { name: "Arizona", cite: "A.R.S. § 33-1008", source: "https://www.azleg.gov/ars/33/01008.htm",
+      rule: "A waiver is unenforceable unless it substantially follows one of the four forms in A.R.S. § 33-1008(D) and is signed by the claimant or an authorized agent. A conditional release also needs evidence of payment.",
+      map: { cp: "az_cp", up: "az_up", cf: "az_cf", uf: "az_uf" } },
+    CA: { name: "California", cite: "Cal. Civ. Code §§ 8132, 8134, 8136, 8138", source: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=8132",
+      rule: "A required waiver that does not substantially follow the statutory form for that payment stage is null, void, and unenforceable. Unconditional forms must print the Notice to Claimant in type at least as large as the largest type on the document.",
+      map: { cp: "ca_cp", up: "ca_up", cf: "ca_cf", uf: "ca_uf" } },
+    FL: { name: "Florida", cite: "Fla. Stat. § 713.20", source: "https://www.flsenate.gov/Laws/Statutes/2025/713.20",
+      rule: "Florida publishes two optional forms, progress and final, not four. A person may not require a lienor to furnish a waiver different from those forms. A lienor who executes a waiver for a check may condition it on payment of the check (§ 713.20(7)). A right to claim a lien may not be waived in advance.",
+      map: { cp: "fl_p", up: "fl_p", cf: "fl_f", uf: "fl_f" },
+      note: { cp: "Florida's statutory progress form is not labeled conditional. This draft uses that form unchanged. If the waiver is given for a check, § 713.20(7) lets the lienor condition it on payment of the check; do not add wording without checking the statute.",
+              up: "Florida's statutory progress form is not labeled unconditional. This draft uses the statutory progress form unchanged.",
+              cf: "Florida's statutory final form is not labeled conditional. This draft uses that form unchanged. See § 713.20(7) on conditioning a waiver given for a check.",
+              uf: "Florida's statutory final form is not labeled unconditional. This draft uses the statutory final form unchanged." } },
+    GA: { name: "Georgia", cite: "O.C.G.A. § 44-14-366", source: "https://law.justia.com/codes/georgia/title-44/chapter-14/article-8/part-3/section-44-14-366/",
+      rule: "Georgia prescribes an interim form and a final form, each at least 12-point font, with a required notice. The waiver becomes binding if the claimant does not file an affidavit of nonpayment within 90 days after the date stated on the form. Georgia does not prescribe separate conditional and unconditional forms.",
+      map: { cp: "ga_i", up: "ga_i", cf: "ga_f", uf: "ga_f" },
+      note: { cp: "Georgia prescribes one interim form, not separate conditional and unconditional progress forms. This draft uses the interim form.",
+              up: "Georgia prescribes one interim form. There is no separate unconditional progress form. This draft uses the interim form, which carries the 90-day affidavit-of-nonpayment notice.",
+              cf: "Georgia prescribes one final form. This draft uses that final form.",
+              uf: "Georgia prescribes one final form, not a separate unconditional final form. This draft uses the final form." } },
+    MA: { name: "Massachusetts", cite: "M.G.L. c. 254, § 32", source: "https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleIV/Chapter254/Section32",
+      rule: "Massachusetts prescribes one form, the Partial Waiver and Subordination of Lien, for persons who have filed or recorded a notice of contract, with no material deviation. It is signed under the penalties of perjury. The statute does not prescribe a final waiver form.",
+      map: { cp: "ma_p", up: "ma_p", cf: "std_cf", uf: "std_uf" },
+      note: { cp: "Massachusetts prescribes the Partial Waiver and Subordination of Lien. This draft uses that form. It is used by persons who have filed or recorded a notice of contract.",
+              up: "Massachusetts prescribes one partial form, not separate conditional and unconditional forms. This draft uses the Partial Waiver and Subordination of Lien.",
+              cf: "Massachusetts does not prescribe a final waiver form. This is the standard informational draft, not a Massachusetts statutory form.",
+              uf: "Massachusetts does not prescribe a final waiver form. This is the standard informational draft, not a Massachusetts statutory form." } },
+    MI: { name: "Michigan", cite: "MCL 570.1115", source: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-570-1115",
+      rule: "Michigan prescribes four forms: partial unconditional, partial conditional, full unconditional, and full conditional. They are used in substantially the statutory format. A claimant who receives full payment must provide a full unconditional waiver.",
+      map: { cp: "mi_pc", up: "mi_pu", cf: "mi_fc", uf: "mi_fu" } },
+    MS: { name: "Mississippi", cite: "Miss. Code Ann. § 85-7-433", source: "https://law.justia.com/codes/mississippi/title-85/chapter-7/article-21/section-85-7-433/",
+      rule: "Mississippi prescribes an interim form and a final form, each with a notary jurat and a required 60-day notice. Leaving the notice off makes the form unenforceable. Mississippi does not prescribe separate conditional and unconditional forms. This tool does not notarize.",
+      map: { cp: "ms_i", up: "ms_i", cf: "ms_f", uf: "ms_f" },
+      note: { cp: "Mississippi prescribes one interim form. This draft uses that form, including the notary block. Notarization is a separate step this tool does not perform.",
+              up: "Mississippi prescribes one interim form, not a separate unconditional progress form. This draft uses the interim form.",
+              cf: "Mississippi prescribes one final form. This draft uses that form, including the notary block.",
+              uf: "Mississippi prescribes one final form, not a separate unconditional final form. This draft uses the final form." } },
+    MO: { name: "Missouri", cite: "RSMo § 429.016", source: "https://revisor.mo.gov/main/OneSection.aspx?section=429.016",
+      rule: "Section 429.016 applies to covered residential real property. Only an unconditional final waiver must be substantially in the statutory form. The claimant's legal name and the signer's name, title or position, address, and telephone number must be typed or legibly printed immediately above or below the signature, and the date signed immediately adjacent to the signature.",
+      map: { cp: "std_cp", up: "std_up", cf: "std_cf", uf: "mo_uf" },
+      note: { cp: "Missouri does not prescribe a conditional progress form. This is the standard informational draft, not a Missouri statutory form.",
+              up: "Missouri does not prescribe an unconditional progress form. This is the standard informational draft, not a Missouri statutory form.",
+              cf: "Missouri does not prescribe a conditional final form. The statutory form is the unconditional final lien waiver for covered residential real property.",
+              uf: "This is the Missouri unconditional final lien waiver for covered residential real property under RSMo § 429.016. It does not apply to every Missouri project." } },
+    NV: { name: "Nevada", cite: "NRS 108.2457", source: "https://www.leg.state.nv.us/NRS/NRS-108.html#NRS108Sec2457",
+      rule: "A waiver is unenforceable unless it is in one of the four forms in NRS 108.2457. Unconditional forms carry a notice in type at least as large as the largest type on the document. If payment is by check and the check fails to clear, the waiver is null and void.",
+      map: { cp: "nv_cp", up: "nv_up", cf: "nv_cf", uf: "nv_uf" } },
+    TX: { name: "Texas", cite: "Tex. Prop. Code § 53.284", source: "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.53.htm#53.284",
+      rule: "A waiver is unenforceable unless it substantially complies with the applicable form in § 53.284 and is signed by the claimant or authorized agent. Unconditional forms must carry the statutory notice in bold type at least as large as the largest type used, and not smaller than 10-point type.",
+      map: { cp: "tx_cp", up: "tx_up", cf: "tx_cf", uf: "tx_uf" } },
+    UT: { name: "Utah", cite: "Utah Code § 38-1a-802", source: "https://le.utah.gov/xcode/Title38/Chapter1A/38-1a-S802.html",
+      rule: "Utah provides a conditional waiver and release upon progress payment and a waiver and release upon final payment, plus a restrictive check endorsement. A waiver must be signed and substantially follow the form, and the claimant must receive payment of the amount identified. Utah does not prescribe separate unconditional forms.",
+      map: { cp: "ut_cp", up: "std_up", cf: "ut_f", uf: "std_uf" },
+      note: { cp: "This is the Utah conditional waiver and release upon progress payment.",
+              up: "Utah does not prescribe an unconditional progress form. This is the standard informational draft, not a Utah statutory form. The Utah statutory progress form is the conditional form.",
+              cf: "This is the Utah waiver and release upon final payment. It becomes effective once the check is endorsed and paid.",
+              uf: "Utah does not prescribe an unconditional final form. This is the standard informational draft, not a Utah statutory form. The Utah statutory final form is the waiver and release upon final payment." } },
+    WY: { name: "Wyoming", cite: "Wyo. Stat. § 29-10-101", source: "https://law.justia.com/codes/wyoming/title-29/chapter-10/section-29-10-101/",
+      rule: "Wyoming prescribes one lien waiver form, with a notary acknowledgment. There is no separate conditional version. This tool does not notarize.",
+      map: { cp: "wy", up: "wy", cf: "wy", uf: "wy" },
+      note: { cp: "Wyoming prescribes a single lien waiver form. This draft uses that form for the selected waiver type.",
+              up: "Wyoming prescribes a single lien waiver form. This draft uses that form for the selected waiver type.",
+              cf: "Wyoming prescribes a single lien waiver form. This draft uses that form for the selected waiver type.",
+              uf: "Wyoming prescribes a single lien waiver form. This draft uses that form for the selected waiver type." } }
+  };
+
+  const forms = {};
+
+  forms.az_cp = { title: "Conditional waiver and release on progress payment", cite: "A.R.S. § 33-1008(D)(1)", statutory: true, blocks: [
+    ["field", "Project: {project}"], ["field", "Job No.: {jobno}"],
+    ["p", "On receipt by the undersigned of a check from {maker} (maker of check) in the sum of ${amount} (amount of check) payable to {payee} (payee or payees of check) and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release any mechanic's lien, any state or federal statutory bond right, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to claim or payment rights for persons in the undersigned's position that the undersigned has on the job of {owner} (owner) located at {location} (job description) to the following extent."],
+    ["p", "This release covers a progress payment for all labor, services, equipment or materials furnished to the jobsite or to {customer} (person with whom undersigned contracted) through {through} (date) only and does not cover any retention, pending modifications and changes or items furnished after that date. Before any recipient of this document relies on it, that person should verify evidence of payment to the undersigned."],
+    ["p", "The undersigned warrants that he either has already paid or will use the monies he receives from this progress payment to promptly pay in full all of his laborers, subcontractors, materialmen and suppliers for all work, materials, equipment or services provided for or to the above referenced project up to the date of this waiver."],
+    ["sig", "Date: {date}    {claimant} (Company name)    By: ______________________ (Signature)    {title} (Title)"]
+  ]};
+
+  forms.az_up = { title: "Unconditional waiver and release on progress payment", cite: "A.R.S. § 33-1008(D)(2)", statutory: true, blocks: [
+    ["notice", AZ_NOTICE],
+    ["field", "Project: {project}"], ["field", "Job No.: {jobno}"],
+    ["p", "The undersigned has been paid and has received a progress payment in the sum of ${amount} for all labor, services, equipment or material furnished to the jobsite or to {customer} (person with whom undersigned contracted) on the job of {owner} (owner) located at {location} (job description) and does hereby release any mechanic's lien, any state or federal statutory bond right, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to claim or payment rights for persons in the undersigned's position that the undersigned has on the above referenced project to the following extent."],
+    ["p", "This release covers a progress payment for all labor, services, equipment or materials furnished to the jobsite or to {customer} (person with whom undersigned contracted) through {through} (date) only and does not cover any retention, pending modifications and changes or items furnished after that date."],
+    ["p", "The undersigned warrants that he either has already paid or will use the monies he receives from this progress payment to promptly pay in full all of his laborers, subcontractors, materialmen and suppliers for all work, materials, equipment or services provided for or to the above referenced project up to the date of this waiver."],
+    ["sig", "Dated: {date}    {claimant} (Company name)    By: ______________________ (Signature)    {title} (Title)"]
+  ]};
+
+  forms.az_cf = { title: "Conditional waiver and release on final payment", cite: "A.R.S. § 33-1008(D)(3)", statutory: true, blocks: [
+    ["field", "Project: {project}"], ["field", "Job No.: {jobno}"],
+    ["p", "On receipt by the undersigned of a check from {maker} (maker of check) in the sum of ${amount} (amount of check) payable to {payee} (payee or payees of check) and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release any mechanic's lien, any state or federal statutory bond right, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to claim or payment rights for persons in the undersigned's position, the undersigned has on the job of {owner} (owner) located at {location} (job description)."],
+    ["p", "This release covers the final payment to the undersigned for all labor, services, equipment or materials furnished to the jobsite or to {customer} (person with whom undersigned contracted), except for disputed claims in the amount of ${disputed}. Before any recipient of this document relies on it, the person should verify evidence of payment to the undersigned."],
+    ["p", "The undersigned warrants that he either has already paid or will use the monies he receives from this final payment to promptly pay in full all his laborers, subcontractors, materialmen and suppliers for all work, materials, equipment or services provided for or to the above referenced project up to the date of this waiver."],
+    ["sig", "Dated: {date}    {claimant} (Company name)    By: ______________________ (Signature)    {title} (Title)"]
+  ]};
+
+  forms.az_uf = { title: "Unconditional waiver and release on final payment", cite: "A.R.S. § 33-1008(D)(4)", statutory: true, blocks: [
+    ["notice", AZ_NOTICE],
+    ["field", "Project: {project}"], ["field", "Job No.: {jobno}"],
+    ["p", "The undersigned has been paid in full for all labor, services, equipment or material furnished to the jobsite or to {customer} (person with whom undersigned contracted), on the job of {owner} (owner) located at {location} (job description) and does hereby waive and release any right to mechanic's lien, any state or federal statutory bond right, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to claim or payment rights for persons in the undersigned's position, except for disputed claims for extra work in the amount of ${disputed}."],
+    ["p", "The undersigned warrants that he either has already paid or will use the monies he receives from this final payment to promptly pay in full all of his laborers, subcontractors, materialmen and suppliers for all work, materials, equipment or services provided for or to the above referenced project."],
+    ["sig", "Dated: {date}    {claimant} (Company name)    By: ______________________ (Signature)    {title} (Title)"]
+  ]};
+
+  forms.ca_cp = { title: "Conditional Waiver and Release on Progress Payment", cite: "Cal. Civ. Code § 8132", statutory: true, blocks: [
+    ["notice", CA_COND],
+    ["h", "Identifying Information"],
+    ["field", "Name of Claimant: {claimant}"], ["field", "Name of Customer: {customer}"], ["field", "Job Location: {location}"], ["field", "Owner: {owner}"], ["field", "Through Date: {through}"],
+    ["h", "Conditional Waiver and Release"],
+    ["p", "This document waives and releases lien, stop payment notice, and payment bond rights the claimant has for labor and service provided, and equipment and material delivered, to the customer on this job through the Through Date of this document. Rights based upon labor or service provided, or equipment or material delivered, pursuant to a written change order that has been fully executed by the parties prior to the date that this document is signed by the claimant, are waived and released by this document, unless listed as an Exception below. This document is effective only on the claimant's receipt of payment from the financial institution on which the following check is drawn:"],
+    ["field", "Maker of Check: {maker}"], ["field", "Amount of Check: ${amount}"], ["field", "Check Payable to: {payee}"],
+    ["h", "Exceptions"],
+    ["p", "This document does not affect any of the following:"],
+    ["p", "(1) Retentions."],
+    ["p", "(2) Extras for which the claimant has not received payment."],
+    ["p", "(3) The following progress payments for which the claimant has previously given a conditional waiver and release but has not received payment: Date(s) of waiver and release: {period}    Amount(s) of unpaid progress payment(s): ${unpaid}"],
+    ["p", "(4) Contract rights, including (A) a right based on rescission, abandonment, or breach of contract, and (B) the right to recover compensation for work not compensated by the payment."],
+    ["h", "Signature"],
+    ["sig", "Claimant's Signature: ______________________    Claimant's Title: {title}    Date of Signature: {date}"]
+  ]};
+
+  forms.ca_up = { title: "Unconditional Waiver and Release on Progress Payment", cite: "Cal. Civ. Code § 8134", statutory: true, blocks: [
+    ["notice", CA_UNCOND],
+    ["h", "Identifying Information"],
+    ["field", "Name of Claimant: {claimant}"], ["field", "Name of Customer: {customer}"], ["field", "Job Location: {location}"], ["field", "Owner: {owner}"], ["field", "Through Date: {through}"],
+    ["h", "Unconditional Waiver and Release"],
+    ["p", "This document waives and releases lien, stop payment notice, and payment bond rights the claimant has for labor and service provided, and equipment and material delivered, to the customer on this job through the Through Date of this document. Rights based upon labor or service provided, or equipment or material delivered, pursuant to a written change order that has been fully executed by the parties prior to the date that this document is signed by the claimant, are waived and released by this document, unless listed as an Exception below. The claimant has received the following progress payment: ${amount}"],
+    ["h", "Exceptions"],
+    ["p", "This document does not affect any of the following:"],
+    ["p", "(1) Retentions."],
+    ["p", "(2) Extras for which the claimant has not received payment."],
+    ["p", "(3) Contract rights, including (A) a right based on rescission, abandonment, or breach of contract, and (B) the right to recover compensation for work not compensated by the payment."],
+    ["h", "Signature"],
+    ["sig", "Claimant's Signature: ______________________    Claimant's Title: {title}    Date of Signature: {date}"]
+  ]};
+
+  forms.ca_cf = { title: "Conditional Waiver and Release on Final Payment", cite: "Cal. Civ. Code § 8136", statutory: true, blocks: [
+    ["notice", CA_COND],
+    ["h", "Identifying Information"],
+    ["field", "Name of Claimant: {claimant}"], ["field", "Name of Customer: {customer}"], ["field", "Job Location: {location}"], ["field", "Owner: {owner}"],
+    ["h", "Conditional Waiver and Release"],
+    ["p", "This document waives and releases lien, stop payment notice, and payment bond rights the claimant has for labor and service provided, and equipment and material delivered, to the customer on this job. Rights based upon labor or service provided, or equipment or material delivered, pursuant to a written change order that has been fully executed by the parties prior to the date that this document is signed by the claimant, are waived and released by this document, unless listed as an Exception below. This document is effective only on the claimant's receipt of payment from the financial institution on which the following check is drawn:"],
+    ["field", "Maker of Check: {maker}"], ["field", "Amount of Check: ${amount}"], ["field", "Check Payable to: {payee}"],
+    ["h", "Exceptions"],
+    ["p", "This document does not affect any of the following:"],
+    ["field", "Disputed claims for extras in the amount of: ${disputed}"],
+    ["h", "Signature"],
+    ["sig", "Claimant's Signature: ______________________    Claimant's Title: {title}    Date of Signature: {date}"]
+  ]};
+
+  forms.ca_uf = { title: "Unconditional Waiver and Release on Final Payment", cite: "Cal. Civ. Code § 8138", statutory: true, blocks: [
+    ["notice", CA_UNCOND],
+    ["h", "Identifying Information"],
+    ["field", "Name of Claimant: {claimant}"], ["field", "Name of Customer: {customer}"], ["field", "Job Location: {location}"], ["field", "Owner: {owner}"],
+    ["h", "Unconditional Waiver and Release"],
+    ["p", "This document waives and releases lien, stop payment notice, and payment bond rights the claimant has for all labor and service provided, and equipment and material delivered, to the customer on this job. Rights based upon labor or service provided, or equipment or material delivered, pursuant to a written change order that has been fully executed by the parties prior to the date that this document is signed by the claimant, are waived and released by this document, unless listed as an Exception below. The claimant has been paid in full."],
+    ["h", "Exceptions"],
+    ["p", "This document does not affect the following:"],
+    ["field", "Disputed claims for extras in the amount of: ${disputed}"],
+    ["h", "Signature"],
+    ["sig", "Claimant's Signature: ______________________    Claimant's Title: {title}    Date of Signature: {date}"]
+  ]};
+
+  window.__lienPartial = { states, forms, TX_NOTICE, GA_NOTICE, MS_NOTICE, NV_UNCOND_PROG, NV_UNCOND_FINAL };
+  return window.__lienPartial;
+})();
+
+
+(function () {
+  const P = window.__lienPartial;
+  const forms = P.forms;
+  const TX_NOTICE = P.TX_NOTICE;
+  const GA_NOTICE = P.GA_NOTICE;
+  const MS_NOTICE = P.MS_NOTICE;
+  const NV_UNCOND_PROG = P.NV_UNCOND_PROG;
+  const NV_UNCOND_FINAL = P.NV_UNCOND_FINAL;
+
+  forms.fl_p = { title: "Waiver and Release of Lien Upon Progress Payment", cite: "Fla. Stat. § 713.20(4)", statutory: true, blocks: [
+    ["p", "The undersigned lienor, in consideration of the sum of ${amount}, hereby waives and releases its lien and right to claim a lien for labor, services, or materials furnished through {through} (insert date) to {customer} (insert the name of your customer) on the job of {owner} (insert the name of the owner) to the following property:"],
+    ["field", "{location} (description of property)"],
+    ["p", "This waiver and release does not cover any retention or labor, services, or materials furnished after the date specified."],
+    ["sig", "DATED on {date}.    {claimant} (Lienor)    By: ______________________"]
+  ]};
+
+  forms.fl_f = { title: "Waiver and Release of Lien Upon Final Payment", cite: "Fla. Stat. § 713.20(5)", statutory: true, blocks: [
+    ["p", "The undersigned lienor, in consideration of the final payment in the amount of ${amount}, hereby waives and releases its lien and right to claim a lien for labor, services, or materials furnished to {customer} (insert the name of your customer) on the job of {owner} (insert the name of the owner) to the following described property:"],
+    ["field", "{location} (description of property)"],
+    ["sig", "DATED on {date}.    {claimant} (Lienor)    By: ______________________"]
+  ]};
+
+  const gaHead = [
+    ["field", "STATE OF GEORGIA    COUNTY OF {county}"],
+    ["p", "THE UNDERSIGNED MECHANIC AND/OR MATERIALMAN HAS BEEN EMPLOYED BY {customer} (NAME OF CONTRACTOR) TO FURNISH {describe} (DESCRIBE MATERIALS AND/OR LABOR) FOR THE CONSTRUCTION OF IMPROVEMENTS KNOWN AS {project} (TITLE OF THE PROJECT OR BUILDING) WHICH IS LOCATED IN THE CITY OF {city}, COUNTY OF {county}, AND IS OWNED BY {owner} (NAME OF OWNER) AND MORE PARTICULARLY DESCRIBED AS FOLLOWS:"],
+    ["field", "{location}"],
+    ["p", "(DESCRIBE THE PROPERTY UPON WHICH THE IMPROVEMENTS WERE MADE BY USING EITHER A METES AND BOUNDS DESCRIPTION, THE LAND LOT DISTRICT, BLOCK AND LOT NUMBER, OR STREET ADDRESS OF THE PROJECT.)"]
+  ];
+  forms.ga_i = { title: "Waiver and Release of Lien and Payment Bond Rights Upon Interim Payment", cite: "O.C.G.A. § 44-14-366(d)", statutory: true, minPt: 12, blocks: gaHead.concat([
+    ["p", "UPON THE RECEIPT OF THE SUM OF ${amount}, THE MECHANIC AND/OR MATERIALMAN WAIVES AND RELEASES ANY AND ALL LIENS OR CLAIMS OF LIENS IT HAS UPON THE FOREGOING DESCRIBED PROPERTY OR ANY RIGHTS AGAINST ANY LABOR AND/OR MATERIAL BOND THROUGH THE DATE OF {through} (DATE) AND EXCEPTING THOSE RIGHTS AND LIENS THAT THE MECHANIC AND/OR MATERIALMAN MIGHT HAVE IN ANY RETAINED AMOUNTS, ON ACCOUNT OF LABOR OR MATERIALS, OR BOTH, FURNISHED BY THE UNDERSIGNED TO OR ON ACCOUNT OF SAID CONTRACTOR FOR SAID BUILDING OR PREMISES."],
+    ["sig", "GIVEN UNDER HAND AND SEAL THIS {date}.    ______________________ (SEAL)    {claimant}"],
+    ["sig", "______________________ (WITNESS)    {address} (ADDRESS)"],
+    ["notice", GA_NOTICE]
+  ])};
+  forms.ga_f = { title: "Waiver and Release of Lien and Payment Bond Rights Upon Final Payment", cite: "O.C.G.A. § 44-14-366(e)", statutory: true, minPt: 12, blocks: gaHead.concat([
+    ["p", "UPON THE RECEIPT OF THE SUM OF ${amount}, THE MECHANIC AND/OR MATERIALMAN WAIVES AND RELEASES ANY AND ALL LIENS OR CLAIMS OF LIENS IT HAS UPON THE FOREGOING DESCRIBED PROPERTY OR ANY RIGHTS AGAINST ANY LABOR AND/OR MATERIAL BOND ON ACCOUNT OF LABOR OR MATERIALS, OR BOTH, FURNISHED BY THE UNDERSIGNED TO OR ON ACCOUNT OF SAID CONTRACTOR FOR SAID PROPERTY."],
+    ["sig", "GIVEN UNDER HAND AND SEAL THIS {date}.    ______________________ (SEAL)    {claimant}"],
+    ["sig", "______________________ (WITNESS)    {address} (ADDRESS)"],
+    ["notice", GA_NOTICE]
+  ])};
+
+  forms.ma_p = { title: "Partial Waiver and Subordination of Lien", cite: "M.G.L. c. 254, § 32", statutory: true, blocks: [
+    ["field", "COMMONWEALTH OF MASSACHUSETTS    Date: {date}"],
+    ["field", "{county} COUNTY    Application for Payment No: {invoice}"],
+    ["field", "OWNER: {owner}"],
+    ["field", "CONTRACTOR: {customer}"],
+    ["field", "LENDER/MORTGAGEE: {maker}"],
+    ["field", "1. Original Contract Amount: {contractamt}"],
+    ["field", "2. Approved Change Orders: {changes}"],
+    ["field", "3. Adjusted Contract Amount: (line 1 plus 2)"],
+    ["field", "4. Completed to Date: {completed}"],
+    ["field", "5. Less Retainage: {retainage}"],
+    ["field", "6. Total Payable to Date: (line 4 less line 5)"],
+    ["field", "7. Less Previous Payments: {previous}"],
+    ["field", "8. Current Amount Due: ${amount} (line 6 less line 7)"],
+    ["field", "9. Pending Change Orders: {period}"],
+    ["field", "10. Disputed Claims: ${disputed}"],
+    ["p", "The undersigned who has a contract with {customer} for furnishing labor or materials or both labor and materials or rental equipment, appliances or tools for the erection, alteration, repair or removal of a building or structure or other improvement of real property known and identified as {project} located in {city} (city or town), {county} County, Commonwealth of Massachusetts and owned by {owner}, upon receipt of ${amount} in payment of an invoice/requisition/application for payment dated {through} does hereby:"],
+    ["p", "(a) waive any and all liens and right of lien on such real property for labor or materials, or both labor and materials, or rental equipment, appliances or tools, performed or furnished through the following date: {through} (payment period), except for retainage, unpaid agreed or pending change orders, and disputed claims as stated above; and"],
+    ["p", "(b) subordinate any and all liens and right of lien to secure payment for such unpaid, agreed or pending change orders and disputed claims, and such further labor or materials, or both labor and materials, or rental equipment, appliances or tools, except for retainage, performed or furnished at any time through the twenty-fifth day after the end of the above payment period, to the extent of the amount actually advanced by the above lender/mortgagee through such twenty-fifth day."],
+    ["sig", "Signed under the penalties of perjury this {date}.    {claimant}"],
+    ["p", "The giving of a partial waiver and subordination of lien by any contractor under this section shall not affect the lien rights of any other person claiming a lien under any section of this chapter."]
+  ]};
+
+  const miRes = "If the improvement is provided to property that is a residential structure and if the owner or lessee of the property or the owner's or lessee's designee has received a notice of furnishing from me/one of us or if I/we are not required to provide one, and the owner, lessee, or designee has not received this waiver directly from me/one of us, the owner, lessee, or designee may not rely upon it without contacting me/one of us, either in writing, by telephone, or personally, to verify that it is authentic.";
+  const miSig = ["sig", "______________________ (signature of lien claimant)    Signed on: {date} (date)    Address: {address}    Telephone: {phone}"];
+  const miEnd = ["p", "DO NOT SIGN BLANK OR INCOMPLETE FORMS. RETAIN A COPY."];
+
+  forms.mi_pu = { title: "Partial Unconditional Waiver", cite: "MCL 570.1115(9)(a)", statutory: true, blocks: [
+    ["p", "I/we have a contract with {customer} (other contracting party) to provide {describe} for the improvement to the property described as {location}, and by signing this waiver waive my/our construction lien to the amount of ${amount}, for labor/materials provided through {through} (date)."],
+    ["p", "This waiver, together with all previous waivers, if any, (circle one) does / does not cover all amounts due to me/us for contract improvement provided through the date shown above."],
+    ["p", miRes]
+  ].concat([miSig, miEnd]) };
+
+  forms.mi_pc = { title: "Partial Conditional Waiver", cite: "MCL 570.1115(9)(b)", statutory: true, blocks: [
+    ["p", "I/we have a contract with {customer} (other contracting party) to provide {describe} for the improvement to the property described as {location}, and by signing this waiver waive my/our construction lien to the amount of ${amount}, for labor/materials provided through {through} (date)."],
+    ["p", "This waiver, together with all previous waivers, if any, (circle one) does / does not cover all amounts due to me/us for contract improvement provided through the date shown above. This waiver is conditioned on actual payment of the amount shown above."],
+    ["p", miRes]
+  ].concat([miSig, miEnd]) };
+
+  forms.mi_fu = { title: "Full Unconditional Waiver", cite: "MCL 570.1115(9)(c)", statutory: true, blocks: [
+    ["p", "My/our contract with {customer} (other contracting party) to provide {describe} for the improvement of the property described as {location} has been fully paid and satisfied. By signing this waiver, all my/our construction lien rights against the described property are waived and released."],
+    ["p", miRes]
+  ].concat([miSig, miEnd]) };
+
+  forms.mi_fc = { title: "Full Conditional Waiver", cite: "MCL 570.1115(9)(d)", statutory: true, blocks: [
+    ["p", "My/our contract with {customer} (other contracting party) to provide {describe} for the improvement of the property described as {location} has been fully paid and satisfied. By signing this waiver, all my/our construction lien rights against the described property are waived and released."],
+    ["p", "This waiver is conditioned on actual payment of ${amount}. " + miRes]
+  ].concat([miSig, miEnd]) };
+
+  const msHead = [
+    ["field", "STATE OF MISSISSIPPI    COUNTY OF {county}"],
+    ["p", "THE UNDERSIGNED MECHANIC AND/OR MATERIALMAN HAS BEEN EMPLOYED BY {customer} (NAME OF CONTRACTOR) TO FURNISH {describe} (DESCRIBE MATERIALS AND/OR LABOR) FOR THE CONSTRUCTION OF IMPROVEMENTS KNOWN AS {project} (TITLE OF THE PROJECT OR BUILDING) WHICH IS LOCATED IN THE CITY OF {city}, COUNTY OF {county}, AND IS OWNED BY {owner} (NAME OF OWNER) AND MORE PARTICULARLY DESCRIBED AS FOLLOWS:"],
+    ["field", "{location}"],
+    ["p", "(DESCRIBE THE PROPERTY UPON WHICH THE IMPROVEMENTS WERE MADE BY USING EITHER A METES AND BOUNDS DESCRIPTION, THE LAND LOT DISTRICT, BLOCK AND LOT NUMBER, OR STREET ADDRESS OF THE PROJECT.)"]
+  ];
+  const msNotary = [
+    ["sig", "______________________ SIGNATURE    BY: {claimant} (PRINT NAME)    ITS: {title} (PRINT TITLE)"],
+    ["sig", "SWORN TO AND SUBSCRIBED BEFORE ME, THIS THE {date}."],
+    ["sig", "______________________ NOTARY PUBLIC"]
+  ];
+  forms.ms_i = { title: "Interim Waiver and Release Upon Payment", cite: "Miss. Code Ann. § 85-7-433(1)", statutory: true, blocks: msHead.concat([
+    ["p", "UPON THE RECEIPT OF THE SUM OF ${amount}, THE MECHANIC AND/OR MATERIALMAN WAIVES AND RELEASES ANY AND ALL LIENS OR CLAIMS OF LIENS IT HAS UPON THE FOREGOING DESCRIBED PROPERTY OR ANY RIGHTS AGAINST ANY LABOR AND/OR MATERIAL BOND THROUGH THE DATE OF {through} (DATE) AND EXCEPTING THOSE RIGHTS AND LIENS THAT THE MECHANIC AND/OR MATERIALMAN MIGHT HAVE IN ANY RETAINED AMOUNTS, ON ACCOUNT OF LABOR OR MATERIALS, OR BOTH, FURNISHED BY THE UNDERSIGNED TO OR ON ACCOUNT OF SAID CONTRACTOR FOR SAID BUILDING OR PREMISES."]
+  ], msNotary, [["notice", MS_NOTICE]]) };
+  forms.ms_f = { title: "Waiver and Release Upon Final Payment", cite: "Miss. Code Ann. § 85-7-433(2)", statutory: true, blocks: msHead.concat([
+    ["p", "UPON THE RECEIPT OF THE SUM OF ${amount}, THE MECHANIC AND/OR MATERIALMAN WAIVES AND RELEASES ANY AND ALL LIENS OR CLAIMS OF LIENS IT HAS UPON THE FOREGOING DESCRIBED PROPERTY OR ANY RIGHTS AGAINST ANY LABOR AND/OR MATERIAL BOND ON ACCOUNT OF LABOR OR MATERIALS, OR BOTH, FURNISHED BY THE UNDERSIGNED TO OR ON ACCOUNT OF SAID CONTRACTOR FOR SAID PROPERTY."]
+  ], msNotary, [["notice", MS_NOTICE]]) };
+
+  forms.mo_uf = { title: "Unconditional Final Lien Waiver for Residential Real Property", cite: "RSMo § 429.016.27", statutory: true, blocks: [
+    ["p", "Claimant (provide legal name and address of Claimant): {claimant}, {address}"],
+    ["p", "hereby fully, finally, and unconditionally waives and releases any right to assert or enforce a mechanic's lien claim against the residential real property identified below for all work performed by Claimant prior to the date set forth below and for any work hereafter performed by or on behalf of Claimant under any agreements executed by Claimant prior to said date set forth below:"],
+    ["field", "(Provide legal description of the Property) {location}"],
+    ["sig", "{claimant}    {title}    {address}    {phone}"],
+    ["sig", "Signature: ______________________    Date signed: {date}"],
+    ["p", "Claimant's legal name and the name, title or position, address, and telephone number of the person executing the unconditional final lien waiver on behalf of claimant shall be typed or legibly printed immediately above or below the signature, and the date that the document was signed shall be typed or legibly printed immediately adjacent to the signature."]
+  ]};
+
+  const nvIds = [
+    ["field", "Property Name: {project}"],
+    ["field", "Property Location: {location}"],
+    ["field", "Undersigned's Customer: {customer}"],
+    ["field", "Invoice/Payment Application Number: {invoice}"],
+    ["field", "Payment Amount: ${amount}"]
+  ];
+  const nvSig = ["sig", "Dated: {date}    {claimant} (Company Name)    By: ______________________    Its: {title}"];
+
+  forms.nv_cp = { title: "Conditional Waiver and Release Upon Progress Payment", cite: "NRS 108.2457", statutory: true, blocks: nvIds.concat([
+    ["p", "Upon receipt by the undersigned of a check in the above-referenced Payment Amount payable to the undersigned, and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release and the undersigned shall be deemed to waive any notice of lien, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to payment rights that the undersigned has on the above-described Property to the following extent:"],
+    ["p", "This release covers a progress payment for the work, materials or equipment furnished by the undersigned to the Property or to the Undersigned's Customer which are the subject of the Invoice or Payment Application, but only to the extent of the Payment Amount or such portion of the Payment Amount as the undersigned is actually paid, and does not cover any retention withheld, any items, modifications or changes pending approval, disputed items and claims, or items furnished that are not paid. Before any recipient of this document relies on it, the recipient should verify evidence of payment to the undersigned. The undersigned warrants that he or she either has already paid or will use the money received from this progress payment promptly to pay in full all laborers, subcontractors, materialmen and suppliers for all work, materials or equipment that are the subject of this waiver and release."],
+    nvSig
+  ]) };
+  forms.nv_up = { title: "Unconditional Waiver and Release Upon Progress Payment", cite: "NRS 108.2457", statutory: true, blocks: [["notice", NV_UNCOND_PROG]].concat(nvIds, [
+    ["p", "The undersigned has been paid and has received a progress payment in the above-referenced Payment Amount for all work, materials and equipment the undersigned furnished to the Customer for the above-described Property and does hereby waive and release any notice of lien, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to payment rights that the undersigned has on the above-described Property to the following extent:"],
+    ["p", "This release covers a progress payment for the work, materials and equipment furnished by the undersigned to the Property or to the Undersigned's Customer which are the subject of the Invoice or Payment Application, but only to the extent of the Payment Amount or such portion of the Payment Amount as the undersigned is actually paid, and does not cover any retention withheld, any items, modifications or changes pending approval, disputed items and claims, or items furnished that are not paid. The undersigned warrants that he or she either has already paid or will use the money received from this progress payment promptly to pay in full all laborers, subcontractors, materialmen and suppliers for all work, materials or equipment that are the subject of this waiver and release."],
+    nvSig
+  ]) };
+  forms.nv_cf = { title: "Conditional Waiver and Release Upon Final Payment", cite: "NRS 108.2457", statutory: true, blocks: nvIds.concat([
+    ["field", "Payment Period: {period}"],
+    ["field", "Amount of Disputed Claims: ${disputed}"],
+    ["p", "Upon receipt by the undersigned of a check in the above-referenced Payment Amount payable to the undersigned, and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release and the undersigned shall be deemed to waive any notice of lien, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to payment rights that the undersigned has on the above-described Property to the following extent:"],
+    ["p", "This release covers the final payment to the undersigned for all work, materials or equipment furnished by the undersigned to the Property or to the Undersigned's Customer and does not cover payment for Disputed Claims, if any. Before any recipient of this document relies on it, the recipient should verify evidence of payment to the undersigned. The undersigned warrants that he or she either has already paid or will use the money received from the final payment promptly to pay in full all laborers, subcontractors, materialmen and suppliers for all work, materials or equipment that are the subject of this waiver and release."],
+    nvSig
+  ]) };
+  forms.nv_uf = { title: "Unconditional Waiver and Release Upon Final Payment", cite: "NRS 108.2457", statutory: true, blocks: [["notice", NV_UNCOND_FINAL]].concat(nvIds, [
+    ["field", "Amount of Disputed Claims: ${disputed}"],
+    ["p", "The undersigned has been paid in full for all work, materials and equipment furnished to the Customer for the above-described Property and does hereby waive and release any notice of lien, any private bond right, any claim for payment and any rights under any similar ordinance, rule or statute related to payment rights that the undersigned has on the above-described Property, except for the payment of Disputed Claims, if any, noted above. The undersigned warrants that he or she either has already paid or will use the money received from this final payment promptly to pay in full all laborers, subcontractors, materialmen and suppliers for all work, materials and equipment that are the subject of this waiver and release."],
+    nvSig
+  ]) };
+
+  const txSig = ["sig", "Date {date}    {claimant} (Company name)    By ______________________ (Signature)    {title} (Title)"];
+  forms.tx_cp = { title: "Conditional Waiver and Release on Progress Payment", cite: "Tex. Prop. Code § 53.284(b)", statutory: true, blocks: [
+    ["field", "Project {project}"], ["field", "Job No. {jobno}"],
+    ["p", "On receipt by the signer of this document of a check from {maker} (maker of check) in the sum of ${amount} payable to {payee} (payee or payees of check) and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release any mechanic's lien right, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claim or payment rights for persons in the signer's position that the signer has on the property of {owner} (owner) located at {location} (location) to the following extent: {describe} (job description)."],
+    ["p", "This release covers a progress payment for all labor, services, equipment, or materials furnished to the property or to {customer} (person with whom signer contracted) as indicated in the attached statement(s) or progress payment request(s), except for unpaid retention, pending modifications and changes, or other items furnished."],
+    ["p", "Before any recipient of this document relies on this document, the recipient should verify evidence of payment to the signer."],
+    ["p", "The signer warrants that the signer has already paid or will use the funds received from this progress payment to promptly pay in full all of the signer's laborers, subcontractors, materialmen, and suppliers for all work, materials, equipment, or services provided for or to the above referenced project in regard to the attached statement(s) or progress payment request(s)."],
+    txSig
+  ]};
+  forms.tx_up = { title: "Unconditional Waiver and Release on Progress Payment", cite: "Tex. Prop. Code § 53.284(c)", statutory: true, blocks: [
+    ["notice", TX_NOTICE],
+    ["field", "Project {project}"], ["field", "Job No. {jobno}"],
+    ["p", "The signer of this document has been paid and has received a progress payment in the sum of ${amount} for all labor, services, equipment, or materials furnished to the property or to {customer} (person with whom signer contracted) on the property of {owner} (owner) located at {location} (location) to the following extent: {describe} (job description). The signer therefore waives and releases any mechanic's lien right, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claim or payment rights for persons in the signer's position that the signer has on the above referenced project to the following extent:"],
+    ["p", "This release covers a progress payment for all labor, services, equipment, or materials furnished to the property or to {customer} (person with whom signer contracted) as indicated in the attached statement(s) or progress payment request(s), except for unpaid retention, pending modifications and changes, or other items furnished."],
+    ["p", "The signer warrants that the signer has already paid or will use the funds received from this progress payment to promptly pay in full all of the signer's laborers, subcontractors, materialmen, and suppliers for all work, materials, equipment, or services provided for or to the above referenced project in regard to the attached statement(s) or progress payment request(s)."],
+    txSig
+  ]};
+  forms.tx_cf = { title: "Conditional Waiver and Release on Final Payment", cite: "Tex. Prop. Code § 53.284(d)", statutory: true, blocks: [
+    ["field", "Project {project}"], ["field", "Job No. {jobno}"],
+    ["p", "On receipt by the signer of this document of a check from {maker} (maker of check) in the sum of ${amount} payable to {payee} (payee or payees of check) and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release any mechanic's lien right, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claim or payment rights for persons in the signer's position that the signer has on the property of {owner} (owner) located at {location} (location) to the following extent: {describe} (job description)."],
+    ["p", "This release covers the final payment to the signer for all labor, services, equipment, or materials furnished to the property or to {customer} (person with whom signer contracted)."],
+    ["p", "Before any recipient of this document relies on this document, the recipient should verify evidence of payment to the signer."],
+    ["p", "The signer warrants that the signer has already paid or will use the funds received from this final payment to promptly pay in full all of the signer's laborers, subcontractors, materialmen, and suppliers for all work, materials, equipment, or services provided for or to the above referenced project up to the date of this waiver and release."],
+    txSig
+  ]};
+  forms.tx_uf = { title: "Unconditional Waiver and Release on Final Payment", cite: "Tex. Prop. Code § 53.284(e)", statutory: true, blocks: [
+    ["notice", TX_NOTICE],
+    ["field", "Project {project}"], ["field", "Job No. {jobno}"],
+    ["p", "The signer of this document has been paid in full for all labor, services, equipment, or materials furnished to the property or to {customer} (person with whom signer contracted) on the property of {owner} (owner) located at {location} (location) to the following extent: {describe} (job description). The signer therefore waives and releases any mechanic's lien right, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claim or payment rights for persons in the signer's position."],
+    ["p", "The signer warrants that the signer has already paid or will use the funds received from this final payment to promptly pay in full all of the signer's laborers, subcontractors, materialmen, and suppliers for all work, materials, equipment, or services provided for or to the above referenced project up to the date of this waiver and release."],
+    txSig
+  ]};
+
+  const utIds = [
+    ["field", "Property Name: {project}"],
+    ["field", "Property Location: {location}"],
+    ["field", "Undersigned's Customer: {customer}"],
+    ["field", "Invoice/Payment Application Number: {invoice}"],
+    ["field", "Payment Amount: ${amount}"]
+  ];
+  const utSig = ["sig", "Dated: {date}    {claimant} (Company Name)    By: ______________________    Its: {title}"];
+  forms.ut_cp = { title: "Utah Conditional Waiver and Release Upon Progress Payment", cite: "Utah Code § 38-1a-802(4)(b)", statutory: true, blocks: utIds.concat([
+    ["field", "Payment Period: {period}"],
+    ["p", "To the extent provided below, this document becomes effective to release and the undersigned is considered to waive any notice of lien or right under Utah Code Ann., Title 38, Chapter 1a, Preconstruction and Construction Liens, or any bond right under Utah Code Ann., Title 14, Contractors' Bonds, or Section 63G-6a-1103 related to payment rights the undersigned has on the above described Property once:"],
+    ["p", "(1) the undersigned endorses a check in the above referenced Payment Amount payable to the undersigned; and"],
+    ["p", "(2) the check is paid by the depository institution on which it is drawn."],
+    ["p", "This waiver and release applies to a progress payment for the work, materials, equipment, or a combination of work, materials, and equipment furnished by the undersigned to the Property or to the Undersigned's Customer which are the subject of the Invoice or Payment Application, but only to the extent of the Payment Amount. This waiver and release does not apply to any retention withheld; any items, modifications, or changes pending approval; disputed items and claims; or items furnished or invoiced after the Payment Period."],
+    ["p", "The undersigned warrants that the undersigned either has already paid or will use the money the undersigned receives from this progress payment promptly to pay in full all the undersigned's laborers, subcontractors, materialmen, and suppliers for all work, materials, equipment, or combination of work, materials, and equipment that are the subject of this waiver and release."],
+    utSig
+  ]) };
+  forms.ut_f = { title: "Utah Waiver and Release Upon Final Payment", cite: "Utah Code § 38-1a-802(4)(c)", statutory: true, blocks: utIds.concat([
+    ["p", "To the extent provided below, this document becomes effective to release and the undersigned is considered to waive any notice of lien or right under Utah Code Ann., Title 38, Chapter 1a, Preconstruction and Construction Liens, or any bond right under Utah Code Ann., Title 14, Contractors' Bonds, or Section 63G-6a-1103 related to payment rights the undersigned has on the above described Property once:"],
+    ["p", "(1) the undersigned endorses a check in the above referenced Payment Amount payable to the undersigned; and"],
+    ["p", "(2) the check is paid by the depository institution on which it is drawn."],
+    ["p", "This waiver and release applies to the final payment for the work, materials, equipment, or combination of work, materials, and equipment furnished by the undersigned to the Property or to the Undersigned's Customer."],
+    ["p", "The undersigned warrants that the undersigned either has already paid or will use the money the undersigned receives from the final payment promptly to pay in full all the undersigned's laborers, subcontractors, materialmen, and suppliers for all work, materials, equipment, or combination of work, materials, and equipment that are the subject of this waiver and release."],
+    utSig
+  ]) };
+
+  forms.wy = { title: "Lien Waiver", cite: "Wyo. Stat. § 29-10-101(b)", statutory: true, blocks: [
+    ["p", "Note to lien claimant: Signing this form has legal implications. If you have any questions regarding how to complete this form or whether it has been properly completed, you should consult an attorney."],
+    ["field", "TO: {owner}    PROJECT: {project}"],
+    ["field", "FROM: {claimant}"],
+    ["field", "DATE: {date}"],
+    ["field", "PAYMENT: ${amount}"],
+    ["p", "In consideration of the PAYMENT received to date, the undersigned does hereby waive, release, and relinquish any and all claim and/or right of lien against the project and the real property improvements thereto for labor and/or materials furnished for use in construction of the project; provided however, the undersigned reserves all claims and/or rights of lien as to monies withheld as retainage in the amount of ${retainage}, and any labor and/or materials hereafter furnished for which payment has not yet been made. The undersigned has not been paid the sum of ${unpaid} for work performed and/or materials provided under contract on this project and retains the right to file a lien against the property and pursue any and all actions to recover the full amount due, including any and all equitable claims. The undersigned acknowledges receipt of payment for work performed or materials provided and acknowledges that this waiver may be relied upon by the owner even if the undersigned accepts payment in uncertified funds and such payment is subsequently dishonored or revoked, in which case this lien waiver shall remain in full force and effect. The foregoing waiver shall not apply, however, if payment tendered by the owner is dishonored or revoked."],
+    ["sig", "By: ______________________    subcontractor/materialman/employee    Title: {title}    Date: {date}"],
+    ["sig", "STATE OF __________________ )"],
+    ["sig", ") ss."],
+    ["sig", "COUNTY OF {county} )"],
+    ["p", "This instrument was acknowledged before me on this _____ day of _____________, 20___, by _____________________ (name of person) as lien claimant or ______________________ (title, position or type of authority granted by lien claimant) of {claimant} (lien claimant)."],
+    ["sig", "IN WITNESS THEREOF, I have hereunto set my hand and affixed my official seal on the day and year last above written."],
+    ["sig", "______________________________ Notarial officer    My Commission Expires: ______________    Seal:"]
+  ]};
+
+  function std(kind) {
+    const progress = kind === "cp" || kind === "up";
+    const conditional = kind === "cp" || kind === "cf";
+    const title = (conditional ? "Conditional " : "Unconditional ") + (progress ? "Progress" : "Final") + " Lien Waiver — Standard Informational Draft";
+    const blocks = [
+      ["banner", "STANDARD INFORMATIONAL DRAFT. This state is not one of the 12 states that prescribe a lien waiver form, or the selected waiver type is not one that this state's statute prescribes. This wording is an original Mapline Ops draft for discussion. It is not a statutory form and it is not legal advice."],
+      ["field", "Claimant: {claimant}"],
+      ["field", "Customer: {customer}"],
+      ["field", "Owner: {owner}"],
+      ["field", "Project: {project}"],
+      ["field", "Property / job location: {location}"],
+      ["field", "Amount: ${amount}"],
+    ];
+    if (progress) blocks.push(["field", "Through date: {through}"]);
+    if (conditional) {
+      blocks.push(["notice", "CONDITIONAL DRAFT: This draft is written to take effect only when the claimant has received the payment described below and that payment has cleared."]);
+      blocks.push(["p", "The undersigned claimant, in consideration of payment of ${amount}" + (progress ? " for labor, services, equipment, or materials furnished through {through}" : " as final payment for labor, services, equipment, or materials furnished to the project") + ", waives and releases lien and payment-bond rights against the property described above to the extent of that payment, effective only upon the claimant's receipt of the payment and, if paid by check, only when the check has cleared. This draft does not cover retainage, disputed claims, or work furnished after the date stated, unless those items are listed here: {describe}."]);
+      blocks.push(["field", "Maker of check: {maker}    Check payable to: {payee}"]);
+    } else {
+      blocks.push(["notice", "UNCONDITIONAL DRAFT: This draft states that payment has been received. Do not sign an unconditional waiver if payment has not been received."]);
+      blocks.push(["p", "The undersigned claimant acknowledges receipt of " + (progress ? "a progress payment of ${amount} for labor, services, equipment, or materials furnished through {through}" : "final payment of ${amount} for labor, services, equipment, or materials furnished to the project") + " and waives and releases lien and payment-bond rights against the property described above to the extent of the amount received. This draft does not cover retainage, disputed claims in the amount of ${disputed}, or, for a progress payment, work furnished after the through date."]);
+    }
+    blocks.push(["sig", "Claimant: {claimant}    By: ______________________    Title: {title}    Date: {date}"]);
+    return { title, cite: "No statutory form prescribed for this selection", statutory: false, blocks };
+  }
+  forms.std_cp = std("cp");
+  forms.std_up = std("up");
+  forms.std_cf = std("cf");
+  forms.std_uf = std("uf");
+
+  P.resolve = function (stateCode, type) {
+    const st = P.states[stateCode];
+    if (!st) {
+      const id = "std_" + type;
+      return { form: forms[id], formId: id, stateName: stateCode, cite: "No statutory lien waiver form identified for this state", rule: "This state is not one of the 12 states that publish lien waiver forms in statute. The draft below is a standard informational template, not a statutory form.", note: "Standard informational draft for a state outside the 12 statutory-form states.", statutory: false, source: "" };
+    }
+    const id = st.map[type];
+    const form = forms[id];
+    const note = (st.note && st.note[type]) || "";
+    return { form, formId: id, stateName: st.name, cite: form.cite, rule: st.rule, note, statutory: !!form.statutory, source: st.source };
+  };
+
+  window.LIEN_FORMS = P;
+})();
+
+</script>
+  
+<script>
+(function () {
+  const F = window.LIEN_FORMS;
+  const VERIFIED = "December 25, 2026";
+  const DISCLAIMER = "Informational draft template only — not legal advice. Not a substitute for a licensed construction attorney. Verify the current state statutory text before execution.";
+  const US = [
+    ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]
+  ];
+  const STATUTORY = ["AZ","CA","FL","GA","MA","MI","MS","MO","NV","TX","UT","WY"];
+
+  const $ = (id) => document.getElementById(id);
+  const stateSel = $("w-state");
+  const nState = $("n-state");
+  US.forEach(([code, name]) => {
+    const label = name + (STATUTORY.includes(code) ? " — statutory form state" : "");
+    stateSel.add(new Option(label, code));
+    nState.add(new Option(name, code));
+  });
+  stateSel.value = "AZ";
+  nState.value = "AZ";
+
+  function money(v) {
+    if (v === null || v === undefined || String(v).trim() === "") return "";
+    const n = Number(String(v).replace(/[$,\s]/g, ""));
+    if (!isFinite(n)) return String(v);
+    return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function parseMoney(v) {
+    if (v === null || v === undefined) return null;
+    const s = String(v).trim();
+    if (!s) return null;
+    const n = Number(s.replace(/[$,\s]/g, "").replace(/^\((.*)\)$/, "-$1"));
+    return isFinite(n) ? n : null;
+  }
+  function fmtDate(iso) {
+    if (!iso) return "____________";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!m) return iso;
+    return m[2] + "/" + m[3] + "/" + m[1];
+  }
+  function blank(v, fallback) {
+    const s = (v || "").trim();
+    return s ? s : (fallback || "____________________");
+  }
+  function fields() {
+    return {
+      claimant: blank($("w-claimant").value),
+      customer: blank($("w-customer").value),
+      owner: blank($("w-owner").value),
+      project: blank($("w-project").value),
+      jobno: blank($("w-jobno").value),
+      location: blank($("w-location").value),
+      through: $("w-through").value ? fmtDate($("w-through").value) : "____________",
+      amount: money($("w-amount").value) || "____________",
+      maker: blank($("w-maker").value),
+      payee: blank($("w-payee").value, blank($("w-claimant").value)),
+      disputed: money($("w-disputed").value) || "____________",
+      county: blank($("w-county").value),
+      city: blank($("w-city").value),
+      invoice: blank($("w-invoice").value),
+      period: blank($("w-period").value),
+      describe: blank($("w-describe").value),
+      address: blank($("w-address").value),
+      phone: blank($("w-phone").value),
+      retainage: money($("w-retainage").value) || "____________",
+      unpaid: money($("w-unpaid").value) || "____________",
+      date: $("w-date").value ? fmtDate($("w-date").value) : "____________",
+      title: blank($("w-title").value),
+      contractamt: "____________",
+      changes: "____________",
+      completed: "____________",
+      previous: "____________"
+    };
+  }
+  function fill(text, data) {
+    return String(text).replace(/\{([a-z]+)\}/g, (_, k) => data[k] !== undefined ? data[k] : "____________________");
+  }
+
+  let currentDoc = null;
+
+  function buildDraft() {
+    const state = stateSel.value;
+    const type = $("w-type").value;
+    const resolved = F.resolve(state, type);
+    const data = fields();
+    const form = resolved.form;
+    currentDoc = { state, type, resolved, data, form };
+    const note = $("form-note");
+    const bits = [];
+    bits.push((resolved.statutory ? "Statutory form" : "Standard informational draft") + " · " + resolved.cite + " · Last checked " + VERIFIED + ".");
+    if (resolved.rule) bits.push(resolved.rule);
+    if (resolved.note) bits.push(resolved.note);
+    note.hidden = false;
+    note.textContent = bits.join(" ");
+
+    const art = $("preview");
+    art.innerHTML = "";
+    const h = document.createElement("h3");
+    h.textContent = form.title;
+    art.appendChild(h);
+    const cite = document.createElement("p");
+    cite.className = "cite";
+    cite.textContent = resolved.stateName + " · " + form.cite + " · Last checked " + VERIFIED;
+    art.appendChild(cite);
+    form.blocks.forEach(([kind, text]) => {
+      const el = document.createElement(kind === "field" || kind === "sig" ? "p" : "p");
+      el.className = kind === "notice" ? "notice-block" : kind === "banner" ? "banner" : kind === "field" ? "fld" : kind === "sig" ? "sig" : kind === "h" ? "fld" : "";
+      if (kind === "h") el.style.fontWeight = "700";
+      el.textContent = fill(text, data);
+      art.appendChild(el);
+    });
+    const foot = document.createElement("p");
+    foot.className = "doc-foot";
+    foot.textContent = DISCLAIMER + " Statute: " + form.cite + ". Last checked " + VERIFIED + ". This draft is not a notarization and not an electronic-signature attestation.";
+    art.appendChild(foot);
+    $("waiver-status").textContent = "Draft ready: " + form.title + ".";
+    return currentDoc;
+  }
+
+  function pdfEscape(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+  function winAnsi(s) {
+    return String(s).replace(/[§]/g, "Sec. ").replace(/[–—]/g, "-").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/✓/g, "").replace(/[^\x09\x0A\x0D\x20-\x7E]/g, "?");
+  }
+  function wrapText(text, fontSize, width) {
+    const words = winAnsi(text).split(/\s+/);
+    const lines = [];
+    let line = "";
+    const max = Math.max(20, Math.floor(width / (fontSize * 0.5)));
+    words.forEach((w) => {
+      const next = line ? line + " " + w : w;
+      if (next.length > max && line) { lines.push(line); line = w; }
+      else line = next;
+    });
+    if (line) lines.push(line);
+    return lines.length ? lines : [""];
+  }
+  function buildPdf(doc) {
+    const pageW = 612, pageH = 792;
+    const margin = 54;
+    const width = pageW - margin * 2;
+    const pages = [];
+    let ops = [];
+    let y = pageH - 52;
+    function newPage() {
+      pages.push(ops);
+      ops = [];
+      y = pageH - 52;
+    }
+    function ensure(h) { if (y - h < 64) newPage(); }
+    function text(str, size, bold, gap) {
+      const lines = wrapText(str, size, width);
+      lines.forEach((ln) => {
+        ensure(size + 4);
+        ops.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + margin + " " + y + " Td (" + pdfEscape(ln) + ") Tj ET");
+        y -= size + 3;
+      });
+      y -= gap || 4;
+    }
+    const form = doc.form;
+    text(form.title, form.minPt ? 14 : 14, true, 2);
+    text(doc.resolved.stateName + " | " + form.cite + " | Last checked " + VERIFIED, 9, false, 8);
+    form.blocks.forEach(([kind, raw]) => {
+      const str = fill(raw, doc.data);
+      if (kind === "notice") text(str, 11, true, 8);
+      else if (kind === "h") text(str, 11, true, 4);
+      else if (kind === "banner") text(str, 10, true, 6);
+      else text(str, 10, false, kind === "sig" ? 8 : 4);
+    });
+    text(DISCLAIMER, 8, false, 2);
+    text("Statute: " + form.cite + ". Last checked " + VERIFIED + ". Not a notarization or e-signature attestation.", 8, false, 2);
+    pages.push(ops);
+
+    const objects = [];
+    const add = (s) => { objects.push(s); return objects.length; };
+    const font1 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+    const font2 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+    const pageIds = [];
+    const contentIds = [];
+    pages.forEach((pops, idx) => {
+      const footer = "BT /F1 8 Tf " + margin + " 36 Td (" + pdfEscape("Informational draft workpaper only - not legal advice. Page " + (idx + 1) + " of " + pages.length) + ") Tj ET";
+      const stream = pops.join("\n") + "\n" + footer;
+      const cid = add("<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream");
+      contentIds.push(cid);
+      pageIds.push(0);
+    });
+    const pagesIdPlaceholder = objects.length + pages.length + 1;
+    pages.forEach((_, idx) => {
+      const pid = add("<< /Type /Page /Parent " + pagesIdPlaceholder + " 0 R /MediaBox [0 0 612 792] /Contents " + contentIds[idx] + " 0 R /Resources << /Font << /F1 " + font1 + " 0 R /F2 " + font2 + " 0 R >> >> >>");
+      pageIds[idx] = pid;
+    });
+    const pagesId = add("<< /Type /Pages /Kids [" + pageIds.map((id) => id + " 0 R").join(" ") + "] /Count " + pageIds.length + " >>");
+    const catalog = add("<< /Type /Catalog /Pages " + pagesId + " 0 R >>");
+    const info = add("<< /Title (" + pdfEscape(winAnsi(form.title)) + ") /Subject (" + pdfEscape(winAnsi("Informational draft. " + form.cite + ". Last checked " + VERIFIED)) + ") /Creator (Mapline Ops Lien Waiver & Draw Auditor) >>");
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+    objects.forEach((obj, i) => {
+      offsets.push(pdf.length);
+      pdf += (i + 1) + " 0 obj\n" + obj + "\nendobj\n";
+    });
+    const xref = pdf.length;
+    pdf += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+    for (let i = 1; i <= objects.length; i++) pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root " + catalog + " 0 R /Info " + info + " 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+    return pdf;
+  }
+  function downloadBlob(filename, blob) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function downloadText(filename, text, type) {
+    downloadBlob(filename, new Blob([text], { type: type || "text/plain" }));
+  }
+
+  $("btn-draft").addEventListener("click", buildDraft);
+  $("btn-sample-form").addEventListener("click", () => {
+    stateSel.value = "AZ";
+    $("w-type").value = "cp";
+    $("w-claimant").value = "Desert Peak Electric LLC";
+    $("w-customer").value = "Mesa Ridge Builders";
+    $("w-owner").value = "Saguaro Medical Partners";
+    $("w-project").value = "Saguaro Clinic TI";
+    $("w-jobno").value = "AZ-1042";
+    $("w-location").value = "1840 E Camelback Rd, Phoenix, AZ";
+    $("w-through").value = "2026-11-30";
+    $("w-amount").value = "12000.00";
+    $("w-maker").value = "Mesa Ridge Builders";
+    $("w-payee").value = "Desert Peak Electric LLC";
+    $("w-title").value = "Project Manager";
+    $("w-date").value = "2026-12-15";
+    $("w-county").value = "Maricopa";
+    $("w-city").value = "Phoenix";
+    buildDraft();
+  });
+  $("btn-pdf").addEventListener("click", () => {
+    const doc = currentDoc || buildDraft();
+    const pdf = buildPdf(doc);
+    const name = "lien-waiver-draft-" + doc.state.toLowerCase() + "-" + doc.type + ".pdf";
+    downloadBlob(name, new Blob([pdf], { type: "application/pdf" }));
+    $("waiver-status").textContent = "Downloaded " + name + ". Informational draft only.";
+  });
+  $("btn-print").addEventListener("click", () => { if (!currentDoc) buildDraft(); window.print(); });
+  ["w-state","w-type"].forEach((id) => $(id).addEventListener("change", () => { if (currentDoc) buildDraft(); }));
+
+  /* ---------- CSV ---------- */
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], cell = "", i = 0, q = false;
+    const s = String(text).replace(/^\uFEFF/, "");
+    while (i < s.length) {
+      const c = s[i];
+      if (q) {
+        if (c === '"') {
+          if (s[i + 1] === '"') { cell += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        cell += c; i++; continue;
+      }
+      if (c === '"') { q = true; i++; continue; }
+      if (c === ",") { row.push(cell); cell = ""; i++; continue; }
+      if (c === "\n" || c === "\r") {
+        if (c === "\r" && s[i + 1] === "\n") i++;
+        row.push(cell); cell = "";
+        if (row.some((x) => String(x).trim() !== "")) rows.push(row);
+        row = []; i++; continue;
+      }
+      cell += c; i++;
+    }
+    row.push(cell);
+    if (row.some((x) => String(x).trim() !== "")) rows.push(row);
+    if (!rows.length) return [];
+    const headers = rows[0].map((h) => String(h).trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""));
+    return rows.slice(1).map((r) => {
+      const o = {};
+      headers.forEach((h, idx) => { o[h] = (r[idx] || "").trim(); });
+      return o;
+    });
+  }
+  function pick(obj, names) {
+    for (const n of names) if (obj[n] !== undefined && obj[n] !== "") return obj[n];
+    return "";
+  }
+  function normName(s) {
+    return String(s || "").toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\b(llc|inc|incorporated|corp|corporation|co|company|ltd|limited|lp|llp|pllc)\b/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function similar(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (a.includes(b) || b.includes(a)) return Math.min(a.length, b.length) >= 5;
+    const ta = new Set(a.split(" "));
+    const tb = b.split(" ");
+    const hit = tb.filter((t) => ta.has(t) && t.length > 2).length;
+    return hit >= 2 && hit >= Math.min(ta.size, tb.length) - 1;
+  }
+  function signed(v) {
+    const s = String(v || "").trim().toLowerCase();
+    return ["signed","received","yes","y","complete","completed","on file","ok"].includes(s);
+  }
+  function isPrior(v) {
+    const s = String(v || "").trim().toLowerCase();
+    return ["yes","y","true","1","prior","prior month","prior-month"].includes(s);
+  }
+  function statusKind(v) {
+    const s = String(v || "").trim().toLowerCase();
+    if (s.includes("retain")) return "retainage";
+    if (["cleared","paid","cashed","settled"].includes(s)) return "cleared";
+    if (["scheduled","pending","approved","open","unpaid","due"].includes(s) || !s) return "scheduled";
+    return s;
+  }
+
+  let auditRows = [];
+
+  function normalizeCombined(rows) {
+    return rows.map((r) => ({
+      project: pick(r, ["project","job","job_name","project_name"]),
+      state: pick(r, ["state","project_state"]).toUpperCase(),
+      sub: pick(r, ["subcontractor","vendor","supplier","claimant","name","payee"]),
+      period: pick(r, ["draw_period","period","month","draw"]),
+      date: pick(r, ["payment_date","date","check_date"]),
+      amount: parseMoney(pick(r, ["payment_amount","amount","check_amount","paid_amount"])),
+      status: pick(r, ["payment_status","status"]),
+      cond: pick(r, ["conditional_waiver","conditional","conditional_status"]),
+      condAmt: parseMoney(pick(r, ["conditional_waiver_amount","conditional_amount"])),
+      uncond: pick(r, ["unconditional_waiver","unconditional","unconditional_status"]),
+      uncondAmt: parseMoney(pick(r, ["unconditional_waiver_amount","unconditional_amount"])),
+      prior: pick(r, ["prior_period","prior","prior_month"]),
+      email: pick(r, ["contact_email","email"]),
+      matchNote: ""
+    }));
+  }
+
+  function joinSplit(pays, wavs) {
+    const waivers = wavs.map((w) => ({
+      project: pick(w, ["project","job","project_name"]),
+      sub: pick(w, ["subcontractor","vendor","supplier","claimant","name"]),
+      period: pick(w, ["draw_period","period","month","draw"]),
+      type: pick(w, ["waiver_type","type","waiver"]).toLowerCase(),
+      status: pick(w, ["waiver_status","status","signed"]),
+      amount: parseMoney(pick(w, ["waiver_amount","amount"])),
+      used: false
+    }));
+    return pays.map((p) => {
+      const project = pick(p, ["project","job","project_name"]);
+      const sub = pick(p, ["vendor","subcontractor","supplier","name","payee"]);
+      const period = pick(p, ["draw_period","period","month","draw"]);
+      const keyP = normName(project), keyS = normName(sub), keyD = normName(period);
+      let cond = "", uncond = "", condAmt = null, uncondAmt = null, matchNote = "";
+      const candidates = waivers.filter((w) => normName(w.project) === keyP && normName(w.period) === keyD);
+      let hits = candidates.filter((w) => normName(w.sub) === keyS);
+      if (!hits.length) {
+        const fuzzy = candidates.filter((w) => similar(normName(w.sub), keyS));
+        if (fuzzy.length) { hits = fuzzy; matchNote = "Possible name match — review: " + fuzzy.map((w) => w.sub).join("; "); }
+      }
+      hits.forEach((w) => {
+        w.used = true;
+        if (w.type.includes("uncond")) { uncond = w.status; uncondAmt = w.amount; }
+        else { cond = w.status || cond; condAmt = w.amount; }
+      });
+      return {
+        project, state: pick(p, ["state","project_state"]).toUpperCase(), sub, period,
+        date: pick(p, ["payment_date","date"]),
+        amount: parseMoney(pick(p, ["amount","payment_amount","check_amount"])),
+        status: pick(p, ["status","payment_status"]),
+        cond, condAmt, uncond, uncondAmt,
+        prior: pick(p, ["prior_period","prior","prior_month"]),
+        email: pick(p, ["contact_email","email"]),
+        matchNote
+      };
+    });
+  }
+
+  function evaluate(rows) {
+    return rows.map((r) => {
+      const kind = statusKind(r.status);
+      const findings = [];
+      if (kind === "retainage") {
+        findings.push({ code: "review", label: "Retainage row", detail: "Retainage is tracked separately. Confirm whether a waiver is required before release." });
+      } else {
+        if (kind === "scheduled" && !signed(r.cond)) {
+          findings.push({ code: "miss", label: "Missing conditional waiver", detail: "Scheduled payment does not have a signed conditional waiver." });
+        }
+        const compareAmt = signed(r.cond) && r.condAmt !== null ? r.condAmt : (signed(r.uncond) && r.uncondAmt !== null ? r.uncondAmt : null);
+        if (compareAmt !== null && r.amount !== null && Math.abs(compareAmt - r.amount) > 0.009) {
+          findings.push({ code: "diff", label: "Dollar mismatch", detail: "Payment " + money(r.amount) + " vs waiver " + money(compareAmt) + "." });
+        }
+        if (isPrior(r.prior) && kind === "cleared" && !signed(r.uncond)) {
+          findings.push({ code: "prior", label: "Prior unconditional missing", detail: "Prior-period cleared payment is still missing a signed unconditional waiver." });
+        }
+        if (r.matchNote) findings.push({ code: "review", label: "Name match review", detail: r.matchNote });
+      }
+      if (!findings.length) findings.push({ code: "ok", label: "No gap flagged", detail: "No missing conditional waiver, dollar mismatch, or prior unconditional gap on this row." });
+      return Object.assign({}, r, { findings, kind });
+    });
+  }
+
+  function tagClass(code) {
+    return code === "ok" ? "tag-ok" : code === "miss" ? "tag-miss" : code === "diff" ? "tag-diff" : code === "prior" ? "tag-prior" : "tag-review";
+  }
+
+  function renderAudit(rows) {
+    auditRows = evaluate(rows);
+    const body = $("gap-body");
+    body.innerHTML = "";
+    const counts = { miss: 0, diff: 0, prior: 0, review: 0, ok: 0 };
+    auditRows.forEach((r) => {
+      const codes = new Set(r.findings.map((f) => f.code));
+      if (codes.has("miss")) counts.miss++;
+      if (codes.has("diff")) counts.diff++;
+      if (codes.has("prior")) counts.prior++;
+      if (codes.has("review")) counts.review++;
+      if (codes.size === 1 && codes.has("ok")) counts.ok++;
+      const tr = document.createElement("tr");
+      const cells = [r.project, r.state, r.sub, r.period, r.amount === null ? "" : money(r.amount), r.status];
+      cells.forEach((c, i) => {
+        const td = document.createElement("td");
+        if (i === 4) td.className = "num";
+        td.textContent = c;
+        tr.appendChild(td);
+      });
+      const tdF = document.createElement("td");
+      r.findings.forEach((f) => {
+        const sp = document.createElement("span");
+        sp.className = "tag " + tagClass(f.code);
+        sp.textContent = f.label;
+        tdF.appendChild(sp);
+        tdF.appendChild(document.createTextNode(" "));
+      });
+      tr.appendChild(tdF);
+      const tdD = document.createElement("td");
+      tdD.textContent = r.findings.map((f) => f.detail).join(" ");
+      tr.appendChild(tdD);
+      body.appendChild(tr);
+    });
+    $("kpis").innerHTML = "";
+    [["Rows", auditRows.length], ["Missing conditional", counts.miss], ["Dollar mismatch", counts.diff], ["Prior unconditional missing", counts.prior], ["No gap flagged", counts.ok]].forEach(([label, n]) => {
+      const d = document.createElement("div");
+      d.className = "kpi";
+      d.innerHTML = "<b></b><span></span>";
+      d.querySelector("b").textContent = String(n);
+      d.querySelector("span").textContent = label;
+      $("kpis").appendChild(d);
+    });
+    const chase = auditRows.filter((r) => r.findings.some((f) => f.code !== "ok")).map((r) => {
+      const issues = r.findings.filter((f) => f.code !== "ok").map((f) => f.label).join("; ");
+      return "- " + r.sub + " | " + r.project + " | " + r.period + " | " + issues + (r.email ? " | " + r.email : "");
+    });
+    $("chase-text").value = chase.length ? "Subcontractor waiver chase list\n" + chase.join("\n") : "No chase items. Every row cleared the three gap checks.";
+    $("audit-status").textContent = "Audited " + auditRows.length + " rows. Missing conditional: " + counts.miss + ". Dollar mismatch: " + counts.diff + ". Prior unconditional missing: " + counts.prior + ".";
+    window.__lienAudit = { rows: auditRows, counts };
+  }
+
+  function readFile(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result || ""));
+      fr.onerror = () => reject(fr.error);
+      fr.readAsText(file);
+    });
+  }
+
+  $("file-combined").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      const rows = normalizeCombined(parseCsv(await readFile(f)));
+      renderAudit(rows);
+    } catch (err) {
+      $("audit-status").textContent = "Could not read that CSV.";
+    }
+  });
+
+  async function trySplit() {
+    const pf = $("file-pay").files && $("file-pay").files[0];
+    const wf = $("file-wav").files && $("file-wav").files[0];
+    if (!pf || !wf) return;
+    const pays = parseCsv(await readFile(pf));
+    const wavs = parseCsv(await readFile(wf));
+    renderAudit(joinSplit(pays, wavs));
+  }
+  $("file-pay").addEventListener("change", trySplit);
+  $("file-wav").addEventListener("change", trySplit);
+
+  $("btn-sample-audit").addEventListener("click", async () => {
+    try {
+      const res = await fetch("sample/sample-draw-waiver-audit.csv");
+      if (!res.ok) throw new Error("sample");
+      renderAudit(normalizeCombined(parseCsv(await res.text())));
+    } catch (err) {
+      $("audit-status").textContent = "Sample file could not be loaded. Download the sample CSV and open it with the file picker.";
+    }
+  });
+
+  function csvEscape(v) {
+    const s = String(v ?? "");
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function gapCsv() {
+    const header = ["project","state","subcontractor","draw_period","payment_amount","payment_status","findings","detail","contact_email"];
+    const lines = [header.join(",")];
+    auditRows.forEach((r) => {
+      lines.push([r.project, r.state, r.sub, r.period, r.amount === null ? "" : r.amount, r.status, r.findings.map((f) => f.label).join("; "), r.findings.map((f) => f.detail).join(" "), r.email].map(csvEscape).join(","));
+    });
+    return lines.join("\n") + "\n";
+  }
+  $("btn-export-gap").addEventListener("click", () => {
+    if (!auditRows.length) { $("audit-status").textContent = "Run an audit before exporting."; return; }
+    downloadText("draw-waiver-gap-report.csv", gapCsv(), "text/csv");
+  });
+  $("btn-chase").addEventListener("click", async () => {
+    const text = $("chase-text").value;
+    try { await navigator.clipboard.writeText(text); $("audit-status").textContent = "Chase list copied."; }
+    catch (e) { $("chase-text").focus(); $("chase-text").select(); $("audit-status").textContent = "Select the chase list and copy it."; }
+  });
+
+  function crc32(buf) {
+    let c = ~0;
+    for (let i = 0; i < buf.length; i++) {
+      c ^= buf[i];
+      for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1));
+    }
+    return ~c >>> 0;
+  }
+  function zipStore(files) {
+    const enc = new TextEncoder();
+    const chunks = [];
+    const central = [];
+    let offset = 0;
+    files.forEach((f) => {
+      const name = enc.encode(f.name);
+      const data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+      const crc = crc32(data);
+      const local = new Uint8Array(30 + name.length);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true);
+      local.set(name, 30);
+      chunks.push(local, data);
+      const cen = new Uint8Array(46 + name.length);
+      const cv = new DataView(cen.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true);
+      cv.setUint32(42, offset, true);
+      cen.set(name, 46);
+      central.push(cen);
+      offset += local.length + data.length;
+    });
+    const centralSize = central.reduce((n, c) => n + c.length, 0);
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    return new Blob([...chunks, ...central, end], { type: "application/zip" });
+  }
+  $("btn-packet").addEventListener("click", () => {
+    if (!auditRows.length) { $("audit-status").textContent = "Run an audit before downloading a packet."; return; }
+    const readme = DISCLAIMER + "\n\nThis packet contains the gap report and chase list generated in the browser.\n";
+    const blob = zipStore([
+      { name: "draw-waiver-gap-report.csv", data: gapCsv() },
+      { name: "chase-list.txt", data: $("chase-text").value },
+      { name: "README.txt", data: readme }
+    ]);
+    downloadBlob("draw-compliance-packet.zip", blob);
+    $("audit-status").textContent = "Downloaded draw-compliance-packet.zip.";
+  });
+
+  /* ---------- notices ---------- */
+  const NOTICES = {
+    AZ: { name: "Preliminary 20-day notice", basis: "first", days: 20, cite: "A.R.S. § 33-992.01", note: "Within 20 days of first furnishing." },
+    CA: { name: "Preliminary 20-day notice", basis: "first", days: 20, cite: "Cal. Civ. Code § 8204", note: "Within 20 days of first furnishing." },
+    FL: { name: "Notice to Owner", basis: "first", days: 45, cite: "Fla. Stat. § 713.06", note: "Within 45 days of first furnishing." },
+    GA: { name: "Notice to Contractor", basis: "first", days: 30, cite: "O.C.G.A. § 44-14-361.5", note: "Remote claimants: within 30 days of first furnishing or of the Notice of Commencement filing, whichever is later. This calculator uses first furnishing unless you override the day count." },
+    MA: { name: "Notice of Identification", basis: "first", days: 30, cite: "M.G.L. c. 254", note: "Claimants not in contract with the prime contractor: within 30 days after commencing performance." },
+    MI: { name: "Notice of Furnishing", basis: "first", days: 20, cite: "MCL 570.1109", note: "Within 20 days of first furnishing." },
+    MS: { name: "Notice reference", basis: "first", days: 30, cite: "Miss. Code Ann. § 85-7-409", note: "Other projects, remote tiers: within 30 days of first furnishing. Single-family residential pre-lien notice is at least 10 days before filing the lien, which this date does not calculate." },
+    MO: { name: "Ten-day notice of intent", basis: "filing", days: 10, cite: "RSMo § 429.100", note: "At least 10 days before filing the lien. Enter the planned filing date as the last furnishing date only if that is the date you want to count back from; otherwise use the override and confirm the statute." },
+    NV: { name: "Notice of Right to Lien", basis: "first", days: 31, cite: "NRS 108.245", note: "Within 31 days of first furnishing." },
+    TX: { name: "Monthly notice of claim", basis: "texas", days: 0, cite: "Tex. Prop. Code ch. 53", note: "By the 15th day of the 3rd month after each unpaid month, or the 2nd month on residential. Uses the first furnishing date as the unpaid-month date." },
+    UT: { name: "Preliminary notice (State Construction Registry)", basis: "first", days: 20, cite: "Utah Code § 38-1a-501", note: "Within 20 days of first furnishing." },
+    WY: { name: "Notice of right to file a lien", basis: "first", days: 30, cite: "Wyo. Stat. § 29-2-112", note: "Within 30 days of first furnishing. A prime contractor's timing can differ, including before receiving payment." }
+  };
+  function addDays(iso, days) {
+    const d = new Date(iso + "T00:00:00");
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+  function isoOut(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return m + "/" + day + "/" + y;
+  }
+  function texasDeadline(iso, residential) {
+    const d = new Date(iso + "T00:00:00");
+    const add = residential ? 2 : 3;
+    return new Date(d.getFullYear(), d.getMonth() + add, 15);
+  }
+  $("btn-notice").addEventListener("click", () => {
+    const code = nState.value;
+    const rule = NOTICES[code];
+    const out = $("notice-out");
+    out.innerHTML = "";
+    const h = document.createElement("h3");
+    const p1 = document.createElement("p");
+    const p2 = document.createElement("p");
+    const p3 = document.createElement("p");
+    if (!rule) {
+      h.textContent = "No 12-state reference rule loaded";
+      p1.textContent = "This calculator covers the 12 statutory-form states. For other states, enter a day count only after checking that state's notice rule.";
+      out.append(h, p1);
+      return;
+    }
+    h.textContent = rule.name;
+    const override = $("n-days").value === "" ? null : Number($("n-days").value);
+    let dateText = "";
+    if (rule.basis === "texas" && override === null) {
+      if (!$("n-first").value) dateText = "Enter the unpaid-month date as first furnishing.";
+      else dateText = isoOut(texasDeadline($("n-first").value, $("n-res").value === "residential"));
+    } else if (rule.basis === "filing" && override === null) {
+      if (!$("n-last").value) dateText = "Enter the planned lien filing date in Last furnishing date to count 10 days back, or set a day-count override from first furnishing.";
+      else {
+        const d = addDays($("n-last").value, -10);
+        dateText = isoOut(d) + " (10 days before the date entered as last furnishing / planned filing)";
+      }
+    } else {
+      const days = override === null ? rule.days : override;
+      if (!$("n-first").value) dateText = "Enter the first furnishing date.";
+      else dateText = isoOut(addDays($("n-first").value, days)) + " (" + days + " days after first furnishing)";
+    }
+    p1.textContent = "Reference date: " + dateText;
+    p2.textContent = rule.cite + ". " + rule.note + " Last checked " + VERIFIED + ".";
+    p3.textContent = DISCLAIMER;
+    out.append(h, p1, p2, p3);
+    if ((code === "GA" || code === "MS") && $("n-waiver").value) {
+      const days = code === "GA" ? 90 : 60;
+      const p = document.createElement("p");
+      p.textContent = (code === "GA" ? "Georgia" : "Mississippi") + " affidavit-of-nonpayment reference date: " + isoOut(addDays($("n-waiver").value, days)) + " (" + days + " days after the waiver date). Confirm the date stated on the waiver form.";
+      out.appendChild(p);
+    }
+  });
+
+  /* ---------- ledger ---------- */
+  const LEDGER_KEY = "mapline-lien-ledger-v1";
+  function loadLedger() {
+    try { return JSON.parse(localStorage.getItem(LEDGER_KEY) || "[]"); }
+    catch (e) { return []; }
+  }
+  function saveLedger(items) {
+    localStorage.setItem(LEDGER_KEY, JSON.stringify(items));
+  }
+  function renderLedger() {
+    const list = $("ledger-list");
+    list.innerHTML = "";
+    const items = loadLedger();
+    if (!items.length) {
+      const li = document.createElement("li");
+      li.textContent = "No saved ledgers in this browser.";
+      list.appendChild(li);
+      return;
+    }
+    items.forEach((it, idx) => {
+      const li = document.createElement("li");
+      li.textContent = it.name + " · " + it.savedAt + " · " + (it.rows ? it.rows.length : 0) + " rows ";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-sm";
+      b.textContent = "Open";
+      b.addEventListener("click", () => {
+        renderAudit(it.rows || []);
+        $("ledger-status").textContent = "Opened " + it.name + ".";
+        showTab("audit");
+      });
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn";
+      del.textContent = "Delete";
+      del.addEventListener("click", () => {
+        const next = loadLedger().filter((_, i) => i !== idx);
+        saveLedger(next);
+        renderLedger();
+      });
+      li.append(b, del);
+      list.appendChild(li);
+    });
+  }
+  $("btn-save-ledger").addEventListener("click", () => {
+    if (!auditRows.length) { $("ledger-status").textContent = "Run an audit before saving a ledger."; return; }
+    const items = loadLedger();
+    const name = $("ledger-name").value.trim() || ("Ledger " + (items.length + 1));
+    items.push({ name, savedAt: new Date().toISOString().slice(0, 16).replace("T", " "), rows: auditRows.map((r) => ({
+      project: r.project, state: r.state, sub: r.sub, period: r.period, date: r.date, amount: r.amount, status: r.status,
+      cond: r.cond, condAmt: r.condAmt, uncond: r.uncond, uncondAmt: r.uncondAmt, prior: r.prior, email: r.email, matchNote: r.matchNote
+    })) });
+    try { saveLedger(items); $("ledger-status").textContent = "Saved " + name + " in this browser."; renderLedger(); }
+    catch (e) { $("ledger-status").textContent = "This browser blocked local storage. Download a JSON backup instead."; }
+  });
+  $("btn-backup").addEventListener("click", () => {
+    downloadText("lien-draw-ledger-backup.json", JSON.stringify({ saved: loadLedger(), current: auditRows }, null, 2), "application/json");
+  });
+  $("ledger-restore").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await readFile(f));
+      if (Array.isArray(data.saved)) saveLedger(data.saved);
+      if (Array.isArray(data.current)) renderAudit(data.current);
+      else if (Array.isArray(data)) saveLedger(data);
+      renderLedger();
+      $("ledger-status").textContent = "Backup restored.";
+    } catch (err) {
+      $("ledger-status").textContent = "That JSON backup could not be read.";
+    }
+  });
+
+  /* ---------- tabs ---------- */
+  function showTab(name) {
+    const map = { waiver: "tab-waiver", audit: "tab-audit", notice: "tab-notice" };
+    ["waiver","audit","notice"].forEach((id) => {
+      const on = id === name;
+      $(id).hidden = !on;
+      $(map[id]).setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  document.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
+    const tabs = ["waiver","audit","notice"];
+    const current = tabs.findIndex((id) => $("tab-" + id).getAttribute("aria-selected") === "true");
+    let next = null;
+    if (e.key === "ArrowRight") next = (current + 1) % tabs.length;
+    if (e.key === "ArrowLeft") next = (current + tabs.length - 1) % tabs.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = tabs.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    showTab(tabs[next]);
+    $("tab-" + tabs[next]).focus();
+  });
+  $("tab-waiver").addEventListener("click", () => showTab("waiver"));
+  $("tab-audit").addEventListener("click", () => showTab("audit"));
+  $("tab-notice").addEventListener("click", () => showTab("notice"));
+  document.querySelectorAll(".header-nav a").forEach((a) => {
+    a.addEventListener("click", () => {
+      const id = a.getAttribute("href").slice(1);
+      if (id === "waiver" || id === "audit" || id === "notice") showTab(id);
+    });
+  });
+
+  window.LIEN_APP = { buildDraft, buildPdf, parseCsv, normalizeCombined, joinSplit, evaluate, renderAudit, showTab, normName };
+  buildDraft();
+  renderLedger();
+})();
+</script>
+
+</body>
+</html>
